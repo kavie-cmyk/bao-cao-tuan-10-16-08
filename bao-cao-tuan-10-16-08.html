@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SAVA · Báo cáo KD & SP Tuần 10/8–16/8</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --primary:#0741E1; --azure:#0078D7; --cyan:#00AFF0; --ice:#EDECFF;
+  --ink:#03041C; --violet:#3A3A50; --slate:#6F6C8F; --mist:#A0A3BD;
+  --white:#fff; --bg:#F5F7FB; --line:#E7ECF5; --soft:#F8FAFD;
+  --shadow:0 14px 40px rgba(3,4,28,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Roboto",Arial,sans-serif;font-size:16px;line-height:1.5}
+body:before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--primary),var(--azure),var(--cyan))}
+h1,h2,h3,h4,h5,.display,.metric-value{font-family:"Space Grotesk","Roboto",sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:min(1460px,calc(100% - 40px));margin:0 auto}
+.brand-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand-header .inner{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo-img{width:150px;height:auto;display:block}
+.period{font-size:13px;color:var(--slate)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{padding:10px 13px;border-radius:999px;font-size:13px;color:var(--violet);font-weight:700}
+.nav a:hover{background:var(--ice);color:var(--primary)}
+
+.hero{padding:58px 0 36px;background:
+  radial-gradient(circle at 85% 10%, rgba(0,175,240,.16), transparent 26%),
+  radial-gradient(circle at 70% 85%, rgba(7,65,225,.10), transparent 30%),
+  linear-gradient(180deg,#fff,#F7FAFF 85%);
+  border-bottom:1px solid var(--line);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:42px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--primary)}
+.hero h1{font-size:clamp(42px,5.5vw,66px);line-height:1.06;margin:10px 0 14px;letter-spacing:-.035em}
+.hero p{font-size:20px;color:var(--violet);max-width:860px}
+.hero-side{background:rgba(255,255,255,.72);border:1px solid rgba(7,65,225,.12);box-shadow:var(--shadow);border-radius:28px;padding:26px;position:relative;overflow:hidden}
+.hero-side:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-90px;top:-90px;background:linear-gradient(135deg,var(--primary),var(--cyan));opacity:.11}
+.hero-side h3{font-size:21px;margin:0 0 14px}
+.hero-side ul{margin:0;padding-left:18px}
+.hero-side li{margin:8px 0;color:var(--violet)}
+
+.section{padding:42px 0}
+.section.alt{background:#fff}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.section-head h2{font-size:46px;line-height:1.08;margin:0 0 8px;letter-spacing:-.03em}
+.section-head p{margin:0;color:var(--slate);font-size:17px}
+.section-tag{padding:8px 12px;border-radius:999px;background:var(--ice);color:var(--primary);font-size:12px;font-weight:900;white-space:nowrap}
+
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:22px 0}
+.metric-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:0 7px 24px rgba(3,4,28,.05);position:relative;overflow:hidden}
+.metric-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--primary)}
+.metric-card.cyan:before{background:var(--cyan)} .metric-card.azure:before{background:var(--azure)} .metric-card.violet:before{background:var(--violet)}
+.metric-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:900;color:var(--slate)}
+.metric-value{font-size:30px;font-weight:700;letter-spacing:-.03em;margin:6px 0 4px}
+.metric-sub{font-size:12px;color:var(--slate)}
+
+.portfolio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.card h4{font-size:19px;margin:0 0 5px}
+.card .sub{font-size:13px;color:var(--slate);margin-bottom:16px}
+
+.project-card{margin-top:24px;background:#fff;border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.project-title-row{padding:26px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(90deg,#fff,#F7FAFF)}
+.project-title-row h3{font-size:30px;margin:0 0 5px;letter-spacing:-.02em}
+.project-title-row p{margin:0;color:var(--slate);max-width:920px}
+.status{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;padding:7px 10px;border-radius:999px;background:var(--ice);color:var(--primary);white-space:nowrap}
+.status.cyan{background:#E9F9FE;color:#007AA8} .status.violet{background:#F0F0F7;color:var(--violet)}
+.project-body{padding:26px 28px 30px}
+
+.visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+.kpi-band{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi-chip{border-radius:14px;padding:14px;background:var(--soft);border:1px solid var(--line)}
+.kpi-chip b{display:block;font-family:"Space Grotesk";font-size:17px;margin-bottom:4px}
+.kpi-chip span{font-size:12px;color:var(--slate)}
+
+.hbars{display:grid;gap:12px}
+.hrow{display:grid;grid-template-columns:120px 1fr 70px;gap:10px;align-items:center}
+.hlabel{font-size:13px;font-weight:700;color:var(--violet)}
+.htrack{height:11px;background:#EDF2F8;border-radius:999px;overflow:hidden}
+.hfill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--cyan))}
+.hval{font-size:12px;font-weight:900;text-align:right}
+
+.mixbar{height:18px;border-radius:999px;background:#EDF2F8;overflow:hidden;display:flex;margin:18px 0 10px}
+.mixbar span{height:100%} .mix-iaa{background:var(--cyan)} .mix-iap{background:var(--primary)}
+.mixlabels{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.dot.iaa{background:var(--cyan)} .dot.iap{background:var(--primary)}
+
+.donut-wrap{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center}
+.donut{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;position:relative}
+.donut:after{content:"";width:96px;height:96px;background:white;border-radius:50%;position:absolute}
+.donut-center{position:relative;z-index:2;text-align:center}
+.donut-center b{display:block;font-family:"Space Grotesk";font-size:23px}
+.donut-center span{font-size:11px;color:var(--slate)}
+
+.funnel{display:grid;gap:10px;margin-top:16px}
+.funnel-row{display:grid;grid-template-columns:160px 1fr 72px;align-items:center;gap:10px}
+.funnel-label{font-size:12px;color:var(--violet);font-weight:700}
+.funnel-bar{height:30px;border-radius:8px;background:#EDF2F8;overflow:hidden}
+.funnel-bar span{height:100%;display:flex;align-items:center;padding-left:10px;color:white;font-size:11px;font-weight:900;background:linear-gradient(90deg,var(--primary),var(--cyan))}
+.funnel-val{text-align:right;font-weight:900;font-size:12px}
+
+.chart-svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--slate);margin-bottom:4px}
+.legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;margin-top:18px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+th{background:linear-gradient(90deg,var(--primary),#0A55EA);color:#fff;font-weight:800;text-align:left;padding:12px 13px}
+td{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#FAFBFD}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:12px;padding:13px 14px;border-left:4px solid var(--cyan);background:#F3FBFE;border-radius:0 12px 12px 0;color:var(--violet);font-size:13px}
+
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.insight{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px}
+.insight h4{margin:0 0 10px;font-size:18px}
+.insight ul{margin:0;padding-left:18px} .insight li{margin:7px 0}
+
+.roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.mile{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.mile:before{content:"";position:absolute;left:18px;top:0;width:44px;height:4px;background:linear-gradient(90deg,var(--primary),var(--cyan));border-radius:0 0 8px 8px}
+.mile .step{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--primary);font-weight:900;font-family:"Space Grotesk"}
+.mile h5{font-size:15px;margin:10px 0 6px} .mile p{font-size:12px;color:var(--slate);margin:0}
+.mile .date{display:inline-block;margin-top:10px;color:var(--azure);font-size:11px;font-weight:900}
+
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.feature{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.feature b{font-family:"Space Grotesk";display:block;margin-bottom:5px} .feature span{font-size:12px;color:var(--slate)}
+
+.callout{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,rgba(7,65,225,.07),rgba(0,175,240,.08));border:1px solid rgba(7,65,225,.12);border-radius:18px;padding:18px;margin:18px 0}
+.callout .icon{font-size:24px} .callout h4{margin:0 0 5px} .callout p{margin:0;color:var(--violet)}
+
+.small-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 6px 20px rgba(3,4,28,.05)}
+.mini h4{margin:0 0 7px;font-size:18px} .mini p{margin:0;color:var(--slate);font-size:13px}
+
+.footer{padding:36px 0;color:var(--slate);font-size:12px}
+.source-note{font-size:11px;color:var(--mist);margin-top:10px}
+
+
+.compare-dashboard{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:16px}
+.compare-panel{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px}
+.compare-panel h5{margin:0 0 4px;font-size:16px}
+.compare-panel .hint{font-size:12px;color:var(--slate);margin-bottom:16px}
+.grouped-chart{display:grid;gap:18px}
+.group{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center}
+.group-label{font-size:12px;font-weight:800;color:var(--violet)}
+.group-bars{display:grid;gap:7px}
+.bar-line{display:grid;grid-template-columns:74px 1fr 72px;gap:8px;align-items:center}
+.bar-period{font-size:11px;color:var(--slate)}
+.bar-track{height:16px;background:#EAF0F8;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--primary)}
+.bar-fill.curr{background:linear-gradient(90deg,var(--azure),var(--cyan))}
+.bar-value{font-size:11px;font-weight:900;text-align:right}
+.slope-box{padding:4px 0 0}
+.slope-row{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;gap:10px;margin:16px 0}
+.slope-val{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+.slope-val.right{text-align:right}
+.slope-line{height:3px;background:linear-gradient(90deg,var(--primary),var(--cyan));position:relative;border-radius:99px}
+.slope-line:before,.slope-line:after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--primary)}
+.slope-line:before{left:-2px}.slope-line:after{right:-2px;border-color:var(--cyan)}
+.delta-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border-radius:999px;background:#EDF6FF;color:var(--azure);font-size:11px;font-weight:900;margin-top:6px}
+.pl-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pl-card{padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.pl-card .pdate{font-size:11px;color:var(--slate)}
+.pl-card .pval{font-family:"Space Grotesk";font-size:20px;font-weight:700;margin-top:4px}
+.pl-card.current{border-color:rgba(0,175,240,.35);background:#F4FBFE}
+.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.summary-chip{padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.summary-chip b{display:block;font-family:"Space Grotesk";font-size:16px;margin-bottom:3px}
+.summary-chip span{font-size:11px;color:var(--slate)}
+
+@media(max-width:1100px){
+ .hero-grid,.portfolio-grid,.visual-grid,.two-cols,.compare-dashboard{grid-template-columns:1fr}
+ .metric-grid{grid-template-columns:repeat(2,1fr)}
+ .roadmap,.feature-grid{grid-template-columns:repeat(2,1fr)}
+ .small-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .wrap{width:min(100% - 22px,1460px)} .nav{display:none}
+ .hero{padding-top:38px} .hero h1{font-size:40px} .hero p{font-size:17px}
+ .section-head{align-items:flex-start;flex-direction:column} .section-head h2{font-size:34px}
+ .metric-grid,.kpi-band,.roadmap,.feature-grid,.summary-strip{grid-template-columns:1fr}
+ .project-title-row{align-items:flex-start;flex-direction:column} .project-body{padding:18px}
+ .hrow{grid-template-columns:92px 1fr 58px} .donut-wrap{grid-template-columns:1fr}
+}
+@media print{
+ .brand-header{position:static} .nav{display:none} body:before{display:none}
+ .project-card,.card,.metric-card,.mini{box-shadow:none;break-inside:avoid}
+ .section{padding:24px 0} .hero{padding:26px 0}
+}
+</style>
+</head>
+<body>
+<header class="brand-header">
+  <div class="wrap inner">
+    <div style="display:flex;align-items:center;gap:18px">
+      <img class="logo-img" src="data:image/png;base64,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" alt="SAVA"/>
+      <div class="period">Báo cáo KD & SP · Tuần 10/08–16/08/2026</div>
+    </div>
+    <nav class="nav"><a href="#studio">Game Studio</a><a href="#publishing">Publishing</a></nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Weekly Business Report · SAVA</div>
+      <h1>Báo cáo Kinh doanh & Sản phẩm</h1>
+      <p>Visual dashboard theo brand guideline SAVA, tập trung vào hiệu quả UA, chất lượng sản phẩm, monetization, cohort và các gate quyết định scale.</p>
+    </div>
+    <aside class="hero-side">
+      <h3>Điểm chính tuần</h3>
+      <ul>
+        <li><b>Lizard Out:</b> ROAS 79.61%, IAA tiếp tục tăng; scale ngân sách theo gate.</li>
+        <li><b>Flow Out:</b> campaign hiện ưu tiên cung cấp data để Product tối ưu Retention.</li>
+        <li><b>Topic:</b> ROAS tăng lên 40.78%; AppLovin bắt đầu test từ 18/8 và sẽ nhận thêm ngân sách sau khi dừng Theme.</li>
+        <li><b>Theme:</b> test thêm sau update nhưng uplift chưa đủ đáng kể; team quyết định dừng và chuyển ngân sách sang Topic.</li><li><b>Tiny Knightfall:</b> hệ UA đã chuyển sang ROAS; Big Update là milestone để kiểm chứng hòa vốn D7–D14.</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section" id="studio">
+<div class="wrap">
+  <div class="section-head"><div><h2>Game Studio</h2><p>4 sản phẩm đang chạy UA + 1 dự án đang hoàn thiện Art/UI.</p></div><span class="section-tag">10/8–16/8</span></div>
+
+  <div class="metric-grid">
+    <div class="metric-card blue">
+      <div class="metric-label">Tổng Spend tuần</div><div class="metric-value">$12,996.71</div>
+      <div class="metric-sub">Lizard + Flow + Theme + Topic</div></div>
+    <div class="metric-card cyan">
+      <div class="metric-label">Tổng Revenue tuần</div><div class="metric-value">$7,545.00</div>
+      <div class="metric-sub">IAA + IAP sau thuế</div></div>
+    <div class="metric-card azure">
+      <div class="metric-label">Blended ROAS</div><div class="metric-value">58.05%</div>
+      <div class="metric-sub">Portfolio Game Studio</div></div>
+    <div class="metric-card violet">
+      <div class="metric-label">P/L tuần</div><div class="metric-value">-$5,451.71</div>
+      <div class="metric-sub">Ưu tiên quality cohort</div></div>
+  </div>
+
+  
+  
+  
+  <div class="card" style="margin-top:18px">
+    <h4>So sánh tổng quan Game Studio · 3/8–9/8 vs 10/8–16/8</h4>
+    <div class="sub">Cùng phạm vi <b>Lizard Out + Flow Out + Theme Association + Topic Association</b>. Thay KPI dạng bảng bằng chart để nhìn nhanh hướng dịch chuyển của portfolio.</div>
+
+    <div class="compare-dashboard">
+      <div class="compare-panel">
+        <h5>Spend & Revenue · 2 tuần</h5>
+        <div class="hint">Thanh xanh đậm = 3/8–9/8 · xanh cyan = 10/8–16/8</div>
+
+        <div class="grouped-chart">
+          <div class="group">
+            <div class="group-label">Spend</div>
+            <div class="group-bars">
+              <div class="bar-line">
+                <div class="bar-period">3/8–9/8</div>
+                <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+                <div class="bar-value">$13.62K</div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-period">10/8–16/8</div>
+                <div class="bar-track"><div class="bar-fill curr" style="width:95.45%"></div></div>
+                <div class="bar-value">$13.00K</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <div class="group-label">Revenue</div>
+            <div class="group-bars">
+              <div class="bar-line">
+                <div class="bar-period">3/8–9/8</div>
+                <div class="bar-track"><div class="bar-fill" style="width:58.84%"></div></div>
+                <div class="bar-value">$8.01K</div>
+              </div>
+              <div class="bar-line">
+                <div class="bar-period">10/8–16/8</div>
+                <div class="bar-track"><div class="bar-fill curr" style="width:55.41%"></div></div>
+                <div class="bar-value">$7.55K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-strip">
+          <div class="summary-chip"><b>-4.55%</b><span>Spend được thu hẹp nhẹ.</span></div>
+          <div class="summary-chip"><b>-5.82%</b><span>Revenue điều chỉnh nhẹ.</span></div>
+          <div class="summary-chip"><b>+$153.17</b><span>P/L cải thiện nhờ kiểm soát spend.</span></div>
+        </div>
+      </div>
+
+      <div class="compare-panel">
+        <h5>ROAS & P/L movement</h5>
+        <div class="hint">ROAS gần như giữ nền dù portfolio giảm spend.</div>
+
+        <div class="slope-box">
+          <div class="slope-row">
+            <div class="slope-val">58.84%</div>
+            <div class="slope-line"></div>
+            <div class="slope-val right">58.05%</div>
+          </div>
+          <div class="delta-pill">▼ 0.79 điểm % ROAS</div>
+        </div>
+
+        <div class="pl-compare">
+          <div class="pl-card">
+            <div class="pdate">3/8–9/8</div>
+            <div class="pval">-$5,604.88</div>
+          </div>
+          <div class="pl-card current">
+            <div class="pdate">10/8–16/8</div>
+            <div class="pval">-$5,451.71</div>
+          </div>
+        </div>
+
+        <div class="note"><b>Portfolio nhìn chung giữ nền:</b> blended ROAS gần như đi ngang, trong khi mức lỗ thu hẹp nhẹ. Theme có uplift sau update nhưng chưa đủ để tiếp tục đầu tư; ngân sách sẽ chuyển sang <b>Topic Association</b>.</div>
+      </div>
+    </div>
+  </div>
+<div class="portfolio-grid">
+    <div class="card">
+      <h4>Portfolio ROAS · tuần hiện tại</h4><div class="sub">Mốc 100% = hòa vốn</div>
+      <div class="hbars">
+        <div class="hrow"><div class="hlabel">Lizard Out</div><div class="htrack"><div class="hfill" style="width:79.61%"></div></div><div class="hval">79.61%</div></div>
+        <div class="hrow"><div class="hlabel">Flow Out</div><div class="htrack"><div class="hfill" style="width:53.51%"></div></div><div class="hval">53.51%</div></div>
+        <div class="hrow"><div class="hlabel">Topic</div><div class="htrack"><div class="hfill" style="width:40.78%"></div></div><div class="hval">40.78%</div></div>
+        <div class="hrow"><div class="hlabel">Theme</div><div class="htrack"><div class="hfill" style="width:39.92%"></div></div><div class="hval">39.92%</div></div>
+      </div>
+      <div class="note">Lizard tiếp tục dẫn portfolio; Flow ưu tiên data cho Product; Topic đang cải thiện efficiency; Theme dừng sau validation ngắn vì uplift chưa đủ đáng kể.</div>
+    </div>
+    <div class="card">
+      <h4>Operating focus · tuần này</h4><div class="sub">Data → quyết định vận hành</div>
+      <div class="kpi-band">
+        <div class="kpi-chip"><b>Lizard</b><span>$800/ngày → hướng tới $1,000/ngày theo gate.</span></div>
+        <div class="kpi-chip"><b>Flow</b><span>Giữ traffic để tối ưu RR / level flow / pacing.</span></div>
+        <div class="kpi-chip"><b>Topic</b><span>AppLovin Global Blended ROAS · $700/day; nhận thêm ngân sách sau khi dừng Theme.</span></div>
+      </div>
+      <div class="callout"><div class="icon">↗</div><div><h4>Họp định hướng xu hướng thị trường</h4><p>Game Studio tổ chức buổi align trend thị trường trong tuần để cập nhật cơ hội dòng game, định hướng concept và input cho roadmap sản phẩm tiếp theo.</p></div></div>
+    </div>
+  </div>
+
+  <!-- LIZARD -->
+  <article class="project-card" id="lizard">
+    <div class="project-title-row">
+      <div><h3>Lizard Out Android</h3><p>Scale có kiểm soát; bottleneck chính nằm ở early progression, first purchase conversion và App Quality.</p></div>
+      <span class="status blue">Scale có kiểm soát</span>
+    </div>
+    <div class="project-body">
+      <div class="metric-grid">
+        <div class="metric-card blue">
+      <div class="metric-label">Lifetime Cost</div><div class="metric-value">$172,274.55</div>
+      <div class="metric-sub">Từ launch</div></div>
+        <div class="metric-card cyan">
+      <div class="metric-label">Lifetime Revenue</div><div class="metric-value">$113,901.01</div>
+      <div class="metric-sub">Dashboard</div></div>
+        <div class="metric-card azure">
+      <div class="metric-label">Lifetime ROAS</div><div class="metric-value">66%</div>
+      <div class="metric-sub">Lũy kế</div></div>
+        <div class="metric-card violet">
+      <div class="metric-label">ROAS tuần</div><div class="metric-value">79.61%</div>
+      <div class="metric-sub">Vùng kiểm soát 75–80%</div></div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Spend vs Revenue · 2 tuần</h4><div class="sub">Scale nhẹ, revenue điều chỉnh do IAP thấp hơn tuần trước</div>
+          <div class="hbars">
+            <div class="hrow"><div class="hlabel">Spend 3/8</div><div class="htrack"><div class="hfill" style="width:97.8%"></div></div><div class="hval">$4.70K</div></div>
+            <div class="hrow"><div class="hlabel">Spend 10/8</div><div class="htrack"><div class="hfill" style="width:100%"></div></div><div class="hval">$4.81K</div></div>
+            <div class="hrow"><div class="hlabel">Rev 3/8</div><div class="htrack"><div class="hfill" style="width:87.5%"></div></div><div class="hval">$4.21K</div></div>
+            <div class="hrow"><div class="hlabel">Rev 10/8</div><div class="htrack"><div class="hfill" style="width:79.6%"></div></div><div class="hval">$3.83K</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Monetization mix · tuần hiện tại</h4><div class="sub">IAP vẫn là nguồn revenue lớn nhất, IAA tăng theo volume</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background:conic-gradient(var(--primary) 0 55.47%,var(--cyan) 55.47% 100%)"><div class="donut-center"><b>$3.83K</b><span>Total Revenue</span></div></div>
+            <div><div class="mixlabels"><span><i class="dot iap"></i>IAP 55.5% · $2,122.65</span><span><i class="dot iaa"></i>IAA 44.5% · $1,703.99</span></div>
+            <div class="note">IAA +11.82%; IAP -20.85%. Buyer đã convert vẫn có depth tốt.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Early progression funnel</h4><div class="sub">Vấn đề nằm trước vùng bắt đầu tạo payer rõ rệt</div>
+          <div class="funnel">
+            <div class="funnel-row"><div class="funnel-label">Install</div><div class="funnel-bar"><span style="width:100%">100%</span></div><div class="funnel-val">100%</div></div>
+            <div class="funnel-row"><div class="funnel-label">Tới Level 20</div><div class="funnel-bar"><span style="width:55.3%">55.3%</span></div><div class="funnel-val">55.3%</div></div>
+            <div class="funnel-row"><div class="funnel-label">Tới Level 31</div><div class="funnel-bar"><span style="width:37.9%">37.9%</span></div><div class="funnel-val">37.9%</div></div>
+          </div>
+          <div class="note"><b>97.8% tổng payer</b> nằm trong nhóm user đã tới Level 31. Khoảng <b>44.7%</b> install rời trước Level 20 dù win rate nhiều level 95–99%.</div>
+        </div>
+        <div class="card">
+          <h4>Buyer quality & difficulty signal</h4><div class="sub">Depth of spend tốt; first purchase mới là điểm cần cải thiện</div>
+          <div class="kpi-band">
+            <div class="kpi-chip"><b>67%</b><span>Payer có repeat purchase</span></div>
+            <div class="kpi-chip"><b>6.37</b><span>Giao dịch / payer / 14 ngày</span></div>
+            <div class="kpi-chip"><b>17%</b><span>Payer mua tới lần thứ 10</span></div>
+          </div>
+          <div class="note">Level 32 có win rate ~12% và khoảng 1,012 user bị chặn; cần review difficulty spike trong early progression.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table><thead><tr><th>Chỉ số</th><th>3/8–9/8</th><th>10/8–16/8</th><th>Thay đổi</th><th>Đánh giá</th></tr></thead><tbody>
+        <tr><td>Tổng chi phí</td><td class="num">$4,700.32</td><td class="num">$4,806.92</td><td>+2.27%</td><td>Spend tiếp tục mở có kiểm soát để tìm điểm scale tối ưu.</td></tr>
+        <tr><td>Tổng doanh thu</td><td class="num">$4,205.71</td><td class="num">$3,826.64</td><td>-9.01%</td><td>Revenue điều chỉnh ngắn hạn, chủ yếu do IAP.</td></tr>
+        <tr><td>IAA</td><td>$1,523.87</td><td>$1,703.99</td><td>+11.82%</td><td>Ads monetization hấp thụ tốt volume hiện tại.</td></tr>
+        <tr><td>IAP sau thuế</td><td>$2,681.84</td><td>$2,122.65</td><td>-20.85%</td><td>Buyer đã convert vẫn giữ repeat behavior tốt.</td></tr>
+        <tr><td>ROAS</td><td>89.48%</td><td>79.61%</td><td>-9.87 điểm %</td><td>Vẫn trong vùng team chủ động kiểm soát khi mở budget.</td></tr>
+        <tr><td>P/L</td><td>-$494.61</td><td>-$980.28</td><td>-$485.67</td><td>Cohort mới cần thêm thời gian tích lũy revenue.</td></tr>
+      </tbody></table></div>
+
+      
+      <div class="card" style="margin-top:18px">
+        <h4>Scale Strategy & Cohort Payback</h4>
+        <div class="sub">Không đánh giá hiệu quả scale chỉ bằng blended ROAS ngắn hạn</div>
+
+        <div class="kpi-band" style="margin-bottom:14px">
+          <div class="kpi-chip">
+            <b>79.61%</b>
+            <span>ROAS tuần hiện tại · vẫn nằm trong vùng 75–80% team đang chủ động kiểm soát khi mở budget.</span>
+          </div>
+          <div class="kpi-chip">
+            <b>~10%</b>
+            <span>ROAS D0 đặc thù của Lizard Out · revenue cần thêm thời gian tích lũy theo cohort.</span>
+          </div>
+          <div class="kpi-chip">
+            <b>D90–D180</b>
+            <span>Historical payer window · một phần payer vẫn tiếp tục tạo revenue ở các mốc dài hạn.</span>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0">
+          <div class="icon">↗</div>
+          <div>
+            <h4>Vì sao ROAS tuần chưa cần đạt 100% ngay khi mở spend?</h4>
+            <p>
+              Chi phí UA được ghi nhận ngay khi acquire user, trong khi revenue — đặc biệt là IAP — tích lũy dần theo cohort.
+              Vì vậy, với Lizard Out, hiệu quả scale cần được nhìn theo <b>D7/D14/D30</b> và historical payer behavior,
+              thay vì kỳ vọng campaign có lãi ngay trong ngày hoặc ngay tuần đầu sau khi tăng ngân sách.
+            </p>
+          </div>
+        </div>
+
+        <div class="roadmap" style="margin-top:16px">
+          <div class="mile">
+            <div class="step">1</div>
+            <h5>~$800/ngày</h5>
+            <p>Giữ spend ở mức hiện tại để tiếp tục thu cohort mới và kiểm tra khả năng hấp thụ volume.</p>
+            <span class="date">Current scale</span>
+          </div>
+          <div class="mile">
+            <div class="step">2</div>
+            <h5>D7 / D14 / D30</h5>
+            <p>Theo dõi tốc độ tích lũy revenue, payer behavior và IAP accumulation của cohort sau khi scale.</p>
+            <span class="date">Cohort validation</span>
+          </div>
+          <div class="mile">
+            <div class="step">3</div>
+            <h5>App Quality</h5>
+            <p>Tiếp tục kiểm soát ANR / Crash Rate để đảm bảo chất lượng user không suy giảm khi volume tăng.</p>
+            <span class="date">Quality gate</span>
+          </div>
+          <div class="mile">
+            <div class="step">4</div>
+            <h5>→ $1,000/ngày</h5>
+            <p>Chỉ nâng tiếp khi ROAS cohort vẫn trong vùng kiểm soát và historical payback tiếp tục đúng kỳ vọng.</p>
+            <span class="date">Next scale target</span>
+          </div>
+        </div>
+
+        <div class="note">
+          <b>Scale gate:</b> ROAS cohort ổn định + payer behavior không xấu đi + IAP tiếp tục tích lũy + App Quality đủ tốt
+          → tiếp tục mở dần ngân sách hướng tới <b>$1,000/ngày</b>.
+        </div>
+      </div>
+
+<div class="roadmap">
+        <div class="mile"><div class="step">1</div><h5>$800/ngày</h5><p>Scale theo từng bước, theo dõi cohort D7/D14/D30.</p><span class="date">Hiện tại</span></div>
+        <div class="mile"><div class="step">2</div><h5>Early Progression</h5><p>Ưu tiên L1–20 và Level 32 để giảm early churn.</p><span class="date">Product gate</span></div>
+        <div class="mile"><div class="step">3</div><h5>First Purchase</h5><p>Starter Pack → Coin Pack + contextual offer tại wall level.</p><span class="date">Monetization gate</span></div>
+        <div class="mile"><div class="step">4</div><h5>$1,000/ngày</h5><p>Chỉ mở khi ROAS cohort + App Quality đủ ổn định.</p><span class="date">Scale target</span></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- FLOW -->
+  <article class="project-card" id="flow">
+    <div class="project-title-row">
+      <div><h3>Flow Out · Arrow Frenzy</h3><p>IAA-driven; giai đoạn hiện tại ưu tiên cung cấp dữ liệu cho team Sản xuất tối ưu sản phẩm hơn là scale ROAS ngắn hạn.</p></div>
+      <span class="status cyan">Product optimization</span>
+    </div>
+    <div class="project-body">
+      <div class="metric-grid">
+        <div class="metric-card blue">
+      <div class="metric-label">Lifetime Cost</div><div class="metric-value">$23,467.43</div>
+      <div class="metric-sub">Từ launch</div></div>
+        <div class="metric-card cyan">
+      <div class="metric-label">Lifetime Revenue</div><div class="metric-value">$13,225.62</div>
+      <div class="metric-sub">Dashboard</div></div>
+        <div class="metric-card azure">
+      <div class="metric-label">Lifetime ROAS</div><div class="metric-value">56.36%</div>
+      <div class="metric-sub">Lũy kế</div></div>
+        <div class="metric-card violet">
+      <div class="metric-label">ROAS tuần</div><div class="metric-value">53.51%</div>
+      <div class="metric-sub">10/8–16/8</div></div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Retention D1 theo cohort</h4><div class="sub">Version 1.0.7 chưa ghi nhận uplift rõ</div>
+          <div class="legend"><span><i style="background:#0741E1"></i>Global D1</span><span><i style="background:#00AFF0"></i>Tier 1 D1</span></div><svg viewBox="0 0 760 250" class="chart-svg"><line x1="48" y1="205.0" x2="740" y2="205.0" stroke="#E7ECF5"/><text x="4" y="209.0" font-size="10" fill="#6F6C8F">0%</text><line x1="48" y1="160.0" x2="740" y2="160.0" stroke="#E7ECF5"/><text x="4" y="164.0" font-size="10" fill="#6F6C8F">11%</text><line x1="48" y1="115.0" x2="740" y2="115.0" stroke="#E7ECF5"/><text x="4" y="119.0" font-size="10" fill="#6F6C8F">22%</text><line x1="48" y1="70.0" x2="740" y2="70.0" stroke="#E7ECF5"/><text x="4" y="74.0" font-size="10" fill="#6F6C8F">34%</text><line x1="48" y1="25.0" x2="740" y2="25.0" stroke="#E7ECF5"/><text x="4" y="29.0" font-size="10" fill="#6F6C8F">45%</text><line x1="48" y1="25.0" x2="740" y2="25.0" stroke="#00AFF0" stroke-dasharray="5 5"/><text x="678" y="18.0" font-size="10" fill="#0078D7">Target 45%</text><path d="M48.0,88.5 L278.7,104.5 L509.3,95.6 L740.0,97.0" fill="none" stroke="#0741E1" stroke-width="3" stroke-linecap="round"/><circle cx="48.0" cy="88.5" r="3.8" fill="white" stroke="#0741E1" stroke-width="2.4"/><circle cx="278.7" cy="104.5" r="3.8" fill="white" stroke="#0741E1" stroke-width="2.4"/><circle cx="509.3" cy="95.6" r="3.8" fill="white" stroke="#0741E1" stroke-width="2.4"/><circle cx="740.0" cy="97.0" r="3.8" fill="white" stroke="#0741E1" stroke-width="2.4"/><path d="M48.0,96.8 L278.7,75.5 L509.3,89.5 L740.0,93.3" fill="none" stroke="#00AFF0" stroke-width="3" stroke-linecap="round"/><circle cx="48.0" cy="96.8" r="3.8" fill="white" stroke="#00AFF0" stroke-width="2.4"/><circle cx="278.7" cy="75.5" r="3.8" fill="white" stroke="#00AFF0" stroke-width="2.4"/><circle cx="509.3" cy="89.5" r="3.8" fill="white" stroke="#00AFF0" stroke-width="2.4"/><circle cx="740.0" cy="93.3" r="3.8" fill="white" stroke="#00AFF0" stroke-width="2.4"/><text x="48.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">20/7</text><text x="278.7" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">27/7</text><text x="509.3" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">3/8</text><text x="740.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">10/8</text></svg>
+          <div class="note">Target Marketing trước đó: RR D1 = 45%. Cohort 10/8–16/8 hiện Global 27.00%, Tier 1 27.92%.</div>
+        </div>
+        <div class="card">
+          <h4>Monetization structure</h4><div class="sub">Gần như toàn bộ revenue đến từ IAA</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background:conic-gradient(var(--cyan) 0 98.68%,var(--primary) 98.68% 100%)"><div class="donut-center"><b>98.7%</b><span>IAA share</span></div></div>
+            <div class="mixlabels"><span><i class="dot iaa"></i>IAA $1,699.19</span><span><i class="dot iap"></i>IAP $22.80</span></div>
+          </div>
+          <div class="note">Khi Retention chưa cải thiện, tăng volume chỉ tăng install nhưng chưa giải quyết LTV và khả năng hoàn vốn.</div>
+        </div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Version timeline · 1.0.7</h4><div class="sub">Tập trung polish UI, multi-language, notification, resource balance và level data</div>
+          <div class="roadmap" style="grid-template-columns:repeat(3,1fr)">
+            <div class="mile"><div class="step">1</div><h5>12/8</h5><p>Release version 1.0.7.</p><span class="date">Version live</span></div>
+            <div class="mile"><div class="step">2</div><h5>13/8</h5><p>Ghi đè 1.0.7 lần 2 để tiếp tục chỉnh data.</p><span class="date">Follow-up update</span></div>
+            <div class="mile"><div class="step">3</div><h5>Validation</h5><p>So 1.0.5 vs 1.0.7 theo D1 RR / ROAS / Time Playing / Session / imp/DAU.</p><span class="date">Next gate</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Vai trò campaign hiện tại</h4><div class="sub">Không đặt trọng tâm vào scale ngắn hạn</div>
+          <div class="kpi-band">
+            <div class="kpi-chip"><b>Data</b><span>Cung cấp cohort đủ lớn cho Product.</span></div>
+            <div class="kpi-chip"><b>Retention</b><span>Tối ưu level flow, pacing, gameplay loop.</span></div>
+            <div class="kpi-chip"><b>Scale</b><span>Chỉ mở lại khi cohort đầu vào cải thiện.</span></div>
+          </div>
+          <div class="note">UA chuẩn bị phương án nâng volume ~1,000 user cho test Bingo, nhưng chỉ triển khai khi Retention có cải thiện.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table><thead><tr><th>Cohort</th><th>Global D1</th><th>Global D3</th><th>Global D7</th><th>Tier 1 D1</th><th>Tier 1 D3</th><th>Tier 1 D7</th></tr></thead><tbody>
+        <tr><td>20/7–26/7</td><td>29.13%</td><td>13.90%</td><td>9.05%</td><td>27.06%</td><td>17.25%</td><td>10.00%</td></tr>
+        <tr><td>27/7–2/8</td><td>25.13%</td><td>11.59%</td><td>6.55%</td><td>32.38%</td><td>14.38%</td><td>10.38%</td></tr>
+        <tr><td>3/8–9/8</td><td>27.34%</td><td>13.93%</td><td>7.69%</td><td>28.87%</td><td>15.99%</td><td>9.29%</td></tr>
+        <tr><td>10/8–16/8</td><td>27.00%</td><td>—</td><td>—</td><td>27.92%</td><td>—</td><td>—</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  <!-- TOPIC -->
+  <article class="project-card" id="topic">
+    <div class="project-title-row">
+      <div><h3>Topic Association</h3><p>Blended ROAS và IAA revenue cải thiện theo tuần; Retention vẫn là gate chính trước khi scale.</p></div>
+      <span class="status blue">AppLovin validation</span>
+    </div>
+    <div class="project-body">
+      <div class="metric-grid">
+        <div class="metric-card blue">
+      <div class="metric-label">Lifetime Cost</div><div class="metric-value">$6,623.94</div>
+      <div class="metric-sub">Theo dashboard</div></div>
+        <div class="metric-card cyan">
+      <div class="metric-label">Lifetime Revenue</div><div class="metric-value">$2,456.10</div>
+      <div class="metric-sub">Theo dashboard</div></div>
+        <div class="metric-card azure">
+      <div class="metric-label">Lifetime ROAS</div><div class="metric-value">37.08%</div>
+      <div class="metric-sub">Lũy kế</div></div>
+        <div class="metric-card violet">
+      <div class="metric-label">ROAS tuần</div><div class="metric-value">40.78%</div>
+      <div class="metric-sub">+6.81 điểm % WoW</div></div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card"><h4>ROAS trend</h4><div class="sub">Revenue tăng nhanh hơn spend trong tuần 10/8–16/8</div><svg viewBox="0 0 760 250" class="chart-svg" role="img">
+      <defs>
+        <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00AFF0" stop-opacity=".24"/>
+          <stop offset="100%" stop-color="#0741E1" stop-opacity=".02"/>
+        </linearGradient>
+      </defs>
+      <line x1="48" y1="205.0" x2="740" y2="205.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="209.0" font-size="10" fill="#6F6C8F">0%</text><line x1="48" y1="160.0" x2="740" y2="160.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="164.0" font-size="10" fill="#6F6C8F">14%</text><line x1="48" y1="115.0" x2="740" y2="115.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="119.0" font-size="10" fill="#6F6C8F">28%</text><line x1="48" y1="70.0" x2="740" y2="70.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="74.0" font-size="10" fill="#6F6C8F">41%</text><line x1="48" y1="25.0" x2="740" y2="25.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="29.0" font-size="10" fill="#6F6C8F">55%</text>
+      <line x1="48" y1="41.4" x2="740" y2="41.4" stroke="#00AFF0" stroke-width="1.5" stroke-dasharray="5 5"/><text x="682" y="34.4" font-size="10" fill="#0078D7">Target 50%</text>
+      <path d="M48.0,93.8 L740.0,71.5 L 740.0,205.0 L 48.0,205.0 Z" fill="url(#areaBlue)"/>
+      <path d="M48.0,93.8 L740.0,71.5" fill="none" stroke="#0741E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="48.0" cy="93.8" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="48.0" y="83.8" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">33.97%</text><circle cx="740.0" cy="71.5" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="740.0" y="61.5" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">40.78%</text>
+      <text x="48.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">3/8–9/8</text><text x="740.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">10/8–16/8</text>
+    </svg></div>
+        <div class="card"><h4>Revenue mix</h4><div class="sub">Tuần này vận hành gần như IAA-driven</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background:conic-gradient(var(--cyan) 0 97%,var(--primary) 97% 100%)"><div class="donut-center"><b>97%</b><span>IAA share</span></div></div>
+            <div><div class="mixlabels"><span><i class="dot iaa"></i>IAA $721.62</span><span><i class="dot iap"></i>IAP $22.40</span></div>
+            <div class="note">Hybrid monetization chưa tiếp tục mở rộng trong tuần này; IAP hiện nên xem là upside bổ sung.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Retention D1 vs target</h4><div class="sub">Version mới release từ 8/8</div>
+          <div class="hbars">
+            <div class="hrow"><div class="hlabel">Global</div><div class="htrack"><div class="hfill" style="width:63.68%"></div></div><div class="hval">31.84%</div></div>
+            <div class="hrow"><div class="hlabel">US</div><div class="htrack"><div class="hfill" style="width:67.36%"></div></div><div class="hval">33.68%</div></div>
+            <div class="hrow"><div class="hlabel">Target</div><div class="htrack"><div class="hfill" style="width:100%"></div></div><div class="hval">50%</div></div>
+          </div>
+          <div class="note">RR có tín hiệu nhích lên ở 15–16/8 nhưng chưa đủ để kết luận uplift bền vững.</div>
+        </div>
+        <div class="card">
+          <h4>IAA monetization by placement</h4><div class="sub">Rewarded + Interstitial đang tạo tổng ad ARPDAU ~0.137</div>
+          <div class="kpi-band">
+            <div class="kpi-chip"><b>Reward</b><span>eCPM $26.41 · Imp/DAU 2.96 · ARPDAU $0.078</span></div>
+            <div class="kpi-chip"><b>Interstitial</b><span>eCPM $17.38 · Imp/DAU 3.39 · ARPDAU $0.059</span></div>
+            <div class="kpi-chip"><b>AppLovin</b><span>18/8 · $700/day · Global Blended ROAS</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table><thead><tr><th>Chỉ số</th><th>3/8–9/8</th><th>10/8–16/8</th><th>Thay đổi</th><th>Đánh giá</th></tr></thead><tbody>
+        <tr><td>Tổng chi phí</td><td>$1,781.66</td><td>$1,824.59</td><td>+2.41%</td><td>Spend gần như giữ ổn định trong phase validation.</td></tr>
+        <tr><td>Tổng doanh thu</td><td>$605.14</td><td>$744.02</td><td>+22.95%</td><td>Revenue tăng nhanh hơn spend.</td></tr>
+        <tr><td>IAA</td><td>$561.19</td><td>$721.62</td><td>+28.59%</td><td>IAA tăng tốt và tiếp tục là nguồn revenue chính.</td></tr>
+        <tr><td>IAP sau thuế</td><td>$43.95</td><td>$22.40</td><td>-49.03%</td><td>IAP có tác động nhỏ lên blended performance.</td></tr>
+        <tr><td>ROAS</td><td>33.97%</td><td>40.78%</td><td>+6.81 điểm %</td><td>Efficiency cải thiện; cần cohort mature để xác nhận.</td></tr>
+        <tr><td>P/L</td><td>-$1,176.52</td><td>-$1,080.57</td><td>+$95.95</td><td>Mức lỗ thu hẹp nhẹ.</td></tr>
+      </tbody></table></div>
+    </div>
+  </article>
+
+  
+  <!-- THEME -->
+  <article class="project-card" id="theme">
+    <div class="project-title-row">
+      <div><h3>Theme Association</h3><p>Đã được Giám đốc chốt dừng; team chỉ chạy thêm một phase ngắn sau update mới để kiểm chứng data. Uplift có xuất hiện nhưng chưa đủ đáng kể, nên ngân sách sẽ chuyển sang Topic Association.</p></div>
+      <span class="status violet">Stop · budget shift</span>
+    </div>
+    <div class="project-body">
+      <div class="metric-grid">
+        <div class="metric-card blue">
+          <div class="metric-label">Lifetime Cost</div><div class="metric-value">$59,501.36</div>
+          <div class="metric-sub">Từ launch</div>
+        </div>
+        <div class="metric-card cyan">
+          <div class="metric-label">Lifetime Revenue</div><div class="metric-value">$21,532.97</div>
+          <div class="metric-sub">Dashboard</div>
+        </div>
+        <div class="metric-card azure">
+          <div class="metric-label">Lifetime ROAS</div><div class="metric-value">36.19%</div>
+          <div class="metric-sub">Dưới ngưỡng tiếp tục đầu tư</div>
+        </div>
+        <div class="metric-card violet">
+          <div class="metric-label">Decision</div><div class="metric-value">Dừng</div>
+          <div class="metric-sub">Chuyển ngân sách sang Topic</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="icon">⏹</div>
+        <div>
+          <h4>Kết luận sau phase validation</h4>
+          <p>Theme Association có cải thiện nhẹ sau update mới: ROAS tuần tăng từ <b>30.18% lên 39.92%</b> và D1 ROAS cohort 10/8–16/8 đạt <b>17.88%</b>. Tuy nhiên mức uplift này chưa đủ để thay đổi business case, vì các cohort mature trước đó vẫn chỉ đạt khoảng <b>15–16% D7</b> và <b>17–19% D14</b>, còn rất xa mốc hòa vốn.</p>
+        </div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card">
+          <h4>Weekly efficiency · 3/8–9/8 vs 10/8–16/8</h4>
+          <div class="sub">Spend giảm, revenue tăng nhẹ; nhưng uplift chưa đủ lớn để tiếp tục đầu tư</div>
+          <div class="hbars">
+            <div class="hrow"><div class="hlabel">Spend 3/8</div><div class="htrack"><div class="hfill" style="width:100%"></div></div><div class="hval">$3.80K</div></div>
+            <div class="hrow"><div class="hlabel">Spend 10/8</div><div class="htrack"><div class="hfill" style="width:82.57%"></div></div><div class="hval">$3.14K</div></div>
+            <div class="hrow"><div class="hlabel">ROAS 3/8</div><div class="htrack"><div class="hfill" style="width:30.18%"></div></div><div class="hval">30.18%</div></div>
+            <div class="hrow"><div class="hlabel">ROAS 10/8</div><div class="htrack"><div class="hfill" style="width:39.92%"></div></div><div class="hval">39.92%</div></div>
+          </div>
+          <div class="note">Mức lỗ thu hẹp từ <b>-$2,652.76</b> xuống <b>-$1,884.87</b>, chủ yếu nhờ spend thấp hơn và revenue tăng nhẹ.</div>
+        </div>
+
+        <div class="card">
+          <h4>ROAS cohort & early performance</h4>
+          <div class="sub">Cohort mới cải thiện D1 nhưng chưa đủ chứng minh khả năng hoàn vốn</div>
+          <div class="hbars">
+            <div class="hrow"><div class="hlabel">D1 20/7</div><div class="htrack"><div class="hfill" style="width:10.56%"></div></div><div class="hval">10.56%</div></div>
+            <div class="hrow"><div class="hlabel">D1 27/7</div><div class="htrack"><div class="hfill" style="width:12.23%"></div></div><div class="hval">12.23%</div></div>
+            <div class="hrow"><div class="hlabel">D1 3/8</div><div class="htrack"><div class="hfill" style="width:11.87%"></div></div><div class="hval">11.87%</div></div>
+            <div class="hrow"><div class="hlabel">D1 10/8</div><div class="htrack"><div class="hfill" style="width:17.88%"></div></div><div class="hval">17.88%</div></div>
+          </div>
+          <div class="note">D1 tăng sau update, nhưng lịch sử D7/D14 vẫn thấp nên không đủ cơ sở để tiếp tục giữ ngân sách.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Chỉ số</th><th>3/8–9/8</th><th>10/8–16/8</th><th>Thay đổi</th><th>Đánh giá</th></tr></thead>
+          <tbody>
+            <tr><td>Tổng chi phí</td><td>$3,799.44</td><td>$3,137.22</td><td>-17.43%</td><td>Spend được giảm để kiểm soát burn.</td></tr>
+            <tr><td>Tổng doanh thu</td><td>$1,146.68</td><td>$1,252.35</td><td>+9.22%</td><td>Revenue tăng nhẹ nhưng chưa đủ tạo business case mới.</td></tr>
+            <tr><td>IAA</td><td>$987.52</td><td>$1,003.27</td><td>+1.59%</td><td>IAA giữ nền nhưng không tạo đột phá.</td></tr>
+            <tr><td>IAP after tax</td><td>$159.16</td><td>$249.08</td><td>+56.50%</td><td>IAP có tín hiệu phục hồi nhưng quy mô vẫn nhỏ.</td></tr>
+            <tr><td>ROAS</td><td>30.18%</td><td>39.92%</td><td>+9.74 điểm %</td><td>Efficiency cải thiện nhưng vẫn xa hòa vốn.</td></tr>
+            <tr><td>P/L</td><td>-$2,652.76</td><td>-$1,884.87</td><td>+$767.89</td><td>Lỗ thu hẹp, chủ yếu nhờ kiểm soát spend.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cohort</th><th>D1 ROAS</th><th>D3 ROAS</th><th>D7 ROAS</th><th>D14 ROAS</th><th>Đánh giá</th></tr></thead>
+          <tbody>
+            <tr><td>20/7–26/7</td><td>10.56%</td><td>13.51%</td><td>16.30%</td><td>18.67%</td><td>Tích lũy ROAS thấp, chưa tạo LTV đủ tốt.</td></tr>
+            <tr><td>27/7–2/8</td><td>12.23%</td><td>13.80%</td><td>15.22%</td><td>16.96%</td><td>Không ghi nhận uplift so với cohort trước.</td></tr>
+            <tr><td>3/8–9/8</td><td>11.87%</td><td>13.57%</td><td>15.19%</td><td>—</td><td>Performance tiếp tục giữ nền thấp.</td></tr>
+            <tr><td>10/8–16/8</td><td>17.88%</td><td>—</td><td>—</td><td>—</td><td>D1 cải thiện sau update nhưng chưa đủ thay đổi quyết định đầu tư.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-cols">
+        <div class="insight">
+          <h4>Vì sao dừng?</h4>
+          <ul>
+            <li>Giám đốc đã chốt dừng trước đó do economics chưa đạt kỳ vọng.</li>
+            <li>Update mới tạo uplift nhẹ nhưng chưa đủ đáng kể.</li>
+            <li>D7/D14 lịch sử vẫn thấp, không cho thấy đường tiến gần hòa vốn.</li>
+            <li>Opportunity cost cao nếu tiếp tục giữ ngân sách chờ thêm cohort.</li>
+          </ul>
+        </div>
+        <div class="insight">
+          <h4>Hành động tiếp theo</h4>
+          <ul>
+            <li>Dừng campaign Theme Association sau phase validation.</li>
+            <li>Tổng hợp learning về retention, IAA, IAP và balance.</li>
+            <li>Chuyển ngân sách và nguồn lực UA sang Topic Association.</li>
+            <li>Với Topic, tiếp tục dùng Retention và ROAS cohort D7 làm gate scale.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+<!-- PERFECT PROFILE -->
+  <article class="project-card">
+    <div class="project-title-row">
+      <div><h3>Perfect Profile</h3><p>Art/UI đang triển khai theo bộ rule đã chốt; mục tiêu hiện tại là hoàn thiện asset và lên store cuối tháng 8.</p></div>
+      <span class="status violet">Art / UI</span>
+    </div>
+    <div class="project-body">
+      <div class="roadmap">
+        <div class="mile"><div class="step">1</div><h5>Concept</h5><p>Chốt hướng sticker trên quyển sổ và style phù hợp thị trường.</p><span class="date">Done</span></div>
+        <div class="mile"><div class="step">2</div><h5>Art Direction</h5><p>Character, palette, stroke, emoji, expression, item.</p><span class="date">Done</span></div>
+        <div class="mile"><div class="step">3</div><h5>UI / Asset</h5><p>Layout gameplay + asset system theo cùng một rule.</p><span class="date">In progress</span></div>
+        <div class="mile"><div class="step">4</div><h5>Store</h5><p>Review xuyên suốt trên Figma và hoàn thiện build.</p><span class="date">Cuối tháng 8</span></div>
+      </div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section class="section alt" id="publishing">
+<div class="wrap">
+  <div class="section-head"><div><h2>Publishing</h2><p>Tiny Knightfall là trọng tâm; Leap, Galasta và Ungodly tiếp tục theo milestone riêng.</p></div><span class="section-tag">4 dự án</span></div>
+
+  <!-- TINY -->
+  <article class="project-card" id="tiny">
+    <div class="project-title-row">
+      <div><h3>Warpipe · Tiny Knightfall</h3><p>IAP-driven; hệ UA đã chuyển sang ROAS và Big Update là milestone để kiểm chứng hòa vốn D7–D14.</p></div>
+      <span class="status blue">Publishing focus</span>
+    </div>
+    <div class="project-body">
+      <div class="metric-grid">
+        <div class="metric-card blue">
+      <div class="metric-label">Lifetime Cost</div><div class="metric-value">$17,703.94</div>
+      <div class="metric-sub">Nguồn dùng xuyên suốt phân tích</div></div>
+        <div class="metric-card cyan">
+      <div class="metric-label">Lifetime Revenue</div><div class="metric-value">$9,428.06</div>
+      <div class="metric-sub">Có chênh lệch nguồn, xem note</div></div>
+        <div class="metric-card azure">
+      <div class="metric-label">Lifetime ROAS</div><div class="metric-value">53.25%</div>
+      <div class="metric-sub">Headline đang sử dụng</div></div>
+        <div class="metric-card violet">
+      <div class="metric-label">ROAS tuần</div><div class="metric-value">51.81%</div>
+      <div class="metric-sub">10/8–16/8</div></div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="card"><h4>ROAS trend · từ tech test đến ROAS optimization</h4><div class="sub">Mốc tốt nhất 76.32%; hai tuần gần đây chịu tác động từ giai đoạn mở Facebook</div><svg viewBox="0 0 760 250" class="chart-svg" role="img">
+      <defs>
+        <linearGradient id="areaBlue" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#00AFF0" stop-opacity=".24"/>
+          <stop offset="100%" stop-color="#0741E1" stop-opacity=".02"/>
+        </linearGradient>
+      </defs>
+      <line x1="48" y1="205.0" x2="740" y2="205.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="209.0" font-size="10" fill="#6F6C8F">0%</text><line x1="48" y1="160.0" x2="740" y2="160.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="164.0" font-size="10" fill="#6F6C8F">25%</text><line x1="48" y1="115.0" x2="740" y2="115.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="119.0" font-size="10" fill="#6F6C8F">50%</text><line x1="48" y1="70.0" x2="740" y2="70.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="74.0" font-size="10" fill="#6F6C8F">75%</text><line x1="48" y1="25.0" x2="740" y2="25.0" stroke="#E7ECF5" stroke-width="1"/><text x="4" y="29.0" font-size="10" fill="#6F6C8F">100%</text>
+      <line x1="48" y1="25.0" x2="740" y2="25.0" stroke="#00AFF0" stroke-width="1.5" stroke-dasharray="5 5"/><text x="682" y="18.0" font-size="10" fill="#0078D7">Target 100%</text>
+      <path d="M48.0,204.2 L163.3,201.8 L278.7,193.6 L394.0,83.9 L509.3,67.6 L624.7,109.4 L740.0,111.7 L 740.0,205.0 L 48.0,205.0 Z" fill="url(#areaBlue)"/>
+      <path d="M48.0,204.2 L163.3,201.8 L278.7,193.6 L394.0,83.9 L509.3,67.6 L624.7,109.4 L740.0,111.7" fill="none" stroke="#0741E1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="48.0" cy="204.2" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="48.0" y="194.2" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">0.47%</text><circle cx="163.3" cy="201.8" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="163.3" y="191.8" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">1.76%</text><circle cx="278.7" cy="193.6" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="278.7" y="183.6" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">6.33%</text><circle cx="394.0" cy="83.9" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="394.0" y="73.9" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">67.30%</text><circle cx="509.3" cy="67.6" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="509.3" y="57.6" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">76.32%</text><circle cx="624.7" cy="109.4" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="624.7" y="99.4" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">53.09%</text><circle cx="740.0" cy="111.7" r="4.5" fill="white" stroke="#0741E1" stroke-width="3"/><text x="740.0" y="101.7" text-anchor="middle" font-size="10" font-weight="700" fill="#03041C">51.81%</text>
+      <text x="48.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">29/6</text><text x="163.3" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">6/7</text><text x="278.7" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">13/7</text><text x="394.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">20/7</text><text x="509.3" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">27/7</text><text x="624.7" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">3/8</text><text x="740.0" y="236" text-anchor="middle" font-size="10" fill="#6F6C8F">10/8</text>
+    </svg></div>
+        <div class="card">
+          <h4>Network baseline trước Big Update</h4><div class="sub">Toàn bộ campaign chính hiện đã chuyển sang ROAS</div>
+          <div class="kpi-band">
+            <div class="kpi-chip"><b>Google</b><span>ROAS D0 ~30–40% · ổn định nhất.</span></div>
+            <div class="kpi-chip"><b>Facebook</b><span>ROAS D0 ~25–30% · đã qua CPI opening phase.</span></div>
+            <div class="kpi-chip"><b>D2</b><span>ROAS hiện ~50–60% · chưa tăng đủ mạnh.</span></div>
+          </div>
+          <div class="note">Điểm nghẽn hiện nằm ở content/progression và tốc độ tích lũy revenue sau D2, không còn ở việc thiếu nguồn traffic.</div>
+        </div>
+      </div>
+
+      <div class="table-wrap"><table><thead><tr><th>Tuần</th><th>Spend</th><th>Revenue</th><th>ROAS</th><th>P/L</th><th>IAA</th><th>IAP sau thuế</th><th>Đánh giá</th></tr></thead><tbody>
+        <tr><td>29/6–5/7</td><td>$119.09</td><td>$0.56</td><td>0.47%</td><td>-$118.53</td><td>$0.56</td><td>$0.00</td><td>Bắt đầu tech test, chưa dùng để đánh giá monetization.</td></tr>
+        <tr><td>6/7–12/7</td><td>$1,251.65</td><td>$22.06</td><td>1.76%</td><td>-$1,229.59</td><td>$22.06</td><td>$0.00</td><td>Tiếp tục CPI/tech test để kiểm tra độ ổn định sản phẩm.</td></tr>
+        <tr><td>13/7–19/7</td><td>$1,193.04</td><td>$75.53</td><td>6.33%</td><td>-$1,117.51</td><td>$43.72</td><td>$31.81</td><td>Giai đoạn chuyển tiếp sang ROAS; cohort chưa đủ maturity.</td></tr>
+        <tr><td>20/7–26/7</td><td>$3,271.47</td><td>$2,201.73</td><td>67.30%</td><td>-$1,069.74</td><td>$370.47</td><td>$1,831.26</td><td>Bắt đầu hình thành monetization signal; IAP trở thành nguồn chính.</td></tr>
+        <tr><td>27/7–2/8</td><td>$3,804.48</td><td>$2,903.42</td><td>76.32%</td><td>-$901.06</td><td>$486.57</td><td>$2,416.85</td><td>Mốc performance tốt nhất; campaign ROAS tìm được payer phù hợp.</td></tr>
+        <tr><td>3/8–9/8</td><td>$3,661.23</td><td>$1,943.70</td><td>53.09%</td><td>-$1,717.53</td><td>$450.13</td><td>$1,493.57</td><td>ROAS điều chỉnh khi mở phễu Facebook bằng CPI campaign.</td></tr>
+        <tr><td>10/8–16/8</td><td>$4,402.98</td><td>$2,281.07</td><td>51.81%</td><td>-$2,121.91</td><td>$525.70</td><td>$1,755.37</td><td>Facebook mở rộng; toàn bộ campaign chính chuyển sang ROAS, revenue/IAA/IAP đều phục hồi.</td></tr>
+      </tbody></table></div>
+
+      <div class="callout"><div class="icon">◈</div><div><h4>Big Update · Target ROAS D7–D14 ≥100%</h4><p>Big Update tập trung trực tiếp vào Retention, progression, gacha và IAP. Đây là gate quan trọng để kiểm chứng liệu version mới có tạo revenue uplift từ D2 → D7 → D14 hay không.</p></div></div>
+
+      <div class="feature-grid">
+        <div class="feature"><b>Slime Legion – Ring</b><span>Dungeon → Select Ring → Upgrade → Equip → Customize.</span></div>
+        <div class="feature"><b>Pachinko Event</b><span>Bổ sung điểm monetization / gacha mới.</span></div>
+        <div class="feature"><b>Character / Evolution</b><span>Collection → Claim → Gacha → Evolve.</span></div>
+        <div class="feature"><b>Toy</b><span>World Boss / Daily Login → Gacha.</span></div>
+        <div class="feature"><b>Astrology / Premium Shop</b><span>Daily Login → Unlock Slot → Equip.</span></div>
+        <div class="feature"><b>Pet</b><span>Progression và mục tiêu dài hạn.</span></div>
+        <div class="feature"><b>Loot Village – Treasure</b><span>Content progression + reward loop.</span></div>
+      </div>
+
+      <div class="roadmap">
+        <div class="mile"><div class="step">1</div><h5>Big Update</h5><p>Hoàn thiện feature set trong tuần.</p><span class="date">17/8–23/8</span></div>
+        <div class="mile"><div class="step">2</div><h5>Tester</h5><p>Bug, balance, progression, retention loop, gacha, IAP flow.</p><span class="date">Ngay sau build</span></div>
+        <div class="mile"><div class="step">3</div><h5>Launch</h5><p>Version đạt checklist chất lượng → live.</p><span class="date">Sau QA</span></div>
+        <div class="mile"><div class="step">4</div><h5>UA Measurement</h5><p>Google + Facebook đo cohort post-update.</p><span class="date">Goal D7–D14 ≥100%</span></div>
+      </div>
+
+      <div class="two-cols">
+        <div class="insight"><h4>Gate đo version mới</h4><ul>
+          <li>RR D1/D3/D7</li><li>Payer conversion & ARPPU</li><li>Repeat purchase</li><li>IAP Revenue</li><li>ROAS D2/D7/D14</li>
+        </ul></div>
+        <div class="insight"><h4>Quyết định scale</h4><ul>
+          <li>So sánh cohort pre-update vs post-update.</li>
+          <li>Đặc biệt xem ROAS có vượt trạng thái chững ở D2 hay không.</li>
+          <li>Chỉ mở mạnh ngân sách khi chuỗi Retention → IAP → LTV → ROAS cải thiện rõ.</li>
+        </ul></div>
+      </div>
+
+      <div class="source-note"><b>Lưu ý dữ liệu Tiny:</b> file nguồn có hai headline lifetime khác nhau: Revenue $9,517.18 / ROAS 53.76% và Revenue $9,428.06 / ROAS 53.25% cùng Cost $17,703.94. Dashboard này giữ $9,428.06 / 53.25% theo phần phân tích xuyên suốt; cần reconcile trước khi chốt số tài chính.</div>
+    </div>
+  </article>
+
+  <div class="small-grid" style="margin-top:18px">
+    <div class="mini"><h4>Leap</h4><p>Đã lên store nhưng chưa start campaign. GD đang balance gameplay/progression, phía đối tác tiếp tục fix bug; gần 1,000 organic users, Time Playing ~23 phút. Team kỳ vọng có thể start campaign trong tháng này.</p></div>
+    <div class="mini"><h4>Galasta</h4><p>Tycoon / Simulation, đã có code base; dự kiến khoảng 1.5 tháng để hoàn thiện demo đầu tiên.</p></div>
+    <div class="mini"><h4>Ungodly</h4><p>Hiện đang chờ phía khách hàng hoàn tất ký kết hợp đồng.</p></div>
+  </div>
+</div>
+</section>
+
+<footer class="footer"><div class="wrap">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwkAAAC/CAYAAAC14JB5AAA0z0lEQVR4nO2dQWgkWZrf/zVdsz07a0YyrJk1q11p1qyLlcGVDYsviagsBD66sgU2izEo6uKLDxV9MIWgqMqSBUJg6KijTxUCnzUpFnwxRaeQE+OLO3XRWgszLS1aesG7rGTGw8y6p8uHeFmTkiIyMyK+L168eP8fFN2ElF98GYrIfN973///7r1//x6EEEIIIYQQMuY7thMghBBCCCGE1AsWCYQQQgghhJAbsEgghBBCCCGE3IBFAiGEEEIIIeQGLBIIIYQQQgghN2CRQAghhBBCCLkBiwRCCCGEEELIDVgkEEIIIYQQQm7AIoEQQgghhBByAxYJhBBCCCGEkBuwSCCEEEIIIYTcgEUCIYQQQggh5AYsEgghhBBCCCE3YJFACCGEEEIIuQGLBEIIIYQQQsgNWCQQQgghhBBCbsAigRBCCCGEEHIDFgmEEEIIIYSQG7BIIIQQQgghhNyARQIhhBBCCCHkBiwSCCGEEEIIITe4bzsBMpsHz9+tAfgPtvOwxC8A/MnZ3vqVVMDVg8t/C+BfS8VzjL863Vj6E9tJkObQbq+tAFgB0AKwaDGVOjMaDo/7tpOwgbk/MBwenwvGXAQQSsW7hbd/q3lot9cCJM+7BrHCfbIyHB6PpGL6BouEmvPg+bsWgD8FsGA5FZsMHjx/15EoFFYPLgMA/6l0Rg6zenD5i9ONpcB2HsRN2u21FoAugA6ARzZzcYjHthOwSGz+25EKOBweX5n78IlUzEna7bVPOLC8i7nmb5XCnwyHxz3hmBGS+25FOK43sN2oxjx4/m4RQB9+FwgA8BC//qIpzOrBZQvJh4bvbK4eXEa2kyDu0G6vrbTba712e+0cwJcAXoEFwrzsD4fHA9tJ2KDdXusiuU8emf+XJARwLRxzTKQU13VixdihZLB2e60DYBPAcru91pOM7RMsEmqKKRAGAJbtZlIbnjx4/i4u+uLVg8sVJNfT94JrzDOzqkJIJqY4iAF8haQw4OdRPq6h1xZTa0yrRzRxKDbHRDBtKdGMXyvKI9NWQwzt9lqIZMJOA41COpr4/3Dc9kbywSKhvkTQeyBdZfPB83dB3hetHlwugisyabxdPbjs2E6C1I92e22x3V6LkBQHm5bTcZnecHh8ZTsJS4S4WVQuAOhJnsC0p1xIxpwgkixqXMZch55SePFCOqWgWQBXhwrBIqGGPHj+LgK/mLN4++D5u27O1/TBgiuLvmnDIgTAhxaRcwDP7GbiPCfD4XFkOwkbmFnbVyk/emb62iUJhOON4cDy18TQm2QTLaSnFDRPTAsSyQGLhJphZsr55Tyd2Ai6Z7J6cBmDvdPTWEBSKCzaToTYx6we/BhcdZMgtJ2AReIpP4skT2TaVA4lY06w6fvA0rx/FYE4dArpCNmfX7HwuRoPi4Qa8eD5uw70nAOaxAISx6PFab+0enAZgisy87AMYMBCwV9Me9EInKCQgmLlbDT6/UNQxCyOmZWPFU8RSgabECtnQRFzTlgk1AQzM963nIZLTC0UjCj38yoTcpyH8PjL0GfMQGAAtuRJQbHybET7/ZVFzA89HliG0DMr0BYrZ0ERcw5YJNQAWp0WJtUalVanhaE1qmewQFCBYuXZuCZi9m5gOUVXIkEVYuUsqDXJAYsEy9DqtDQ3rFFpdVoaWqN6AgsEFY4oVp4b10TMsVLsuhIrxq5KrJwFRcxzwiLBPhH4JV2WzQfP3wW0OhXj7erBZdd2EkSdGPzskSa0nYBF4gKviSQTUBYxa2wIV0uMZkTL8KNqsXIWsXAOjYRFgkVodSrKW/y/b/4bOOiRIqY1anMxS/NajiW+8mY4PB7ZTsIGc4iVs3BOxNz0vRNy6EqKEkoGm0OsnAVFzHPAIsEStDqV5aM/+B3gu/f/ie08GsQC6HjUSEyLB0X9slxDb7OpWiMwqHRJxLyM5v+dI+itxtsSK2fhndYkLywSLECrU1l+84eLwD9gh5ECLBSaSWw7gQYSUqxcGNdEzBpailpQYlZ+HmyKlbOgiHkGLBIqhlansvzWb/8Af7fyQ9tpNJlUByniJqa1gy15shwNh8ex7SRsIOiA45KIGWjuZ2KkGNu2WDkLipinwCKhQmh1Ksv973+MXyyzQKiAJ2bnauI+PdsJNJDQdgIWiQVjRYKxtEXMD80sdmMw/flaEwgarl8R5MZSsVCcxsEioSJodSrLRx9/F+//6PeB+7yFK2KT1qhuY1YR+PkjC8XKcrgmYu41RcRsVoRCxVOIxlZoi6KIOQOOsKojApf5Rbh3/zvAP/5dFgjVQ2tUt+nZTqBhUKwsj0si5ibtnRBBr8NBo5COhOMBwCuKmO/CUVYF0OpUlu/84e8C3//Ydhq+QmtUBzH93lxFkIViZXlcEzE7389uVoS07JDFC2kBsfI0YqW4znLv/fv3tnNoNMbqlE5GQnz0B79DJyP7XANonW4sndtOhMxHu70WQd9y+QhJS+UIwJXyuayjYOXoBGa29Svl03wiOftsBvJfSMW7xcVweLyiFFsVs2ozgt4EwlNJUb/J9xy6us5Ph8PjvmJ8p7hvO4EmQ6tTWX7zh4v4OxYIdWABQH/14LJzurF0ZTsZMhddxdj7SJxLzhXPQepDXNE5WlLBhsPjQbu9dgidGfPldnutZ1YsXKMHvQJBw/Urgr7xS9Rurw08XiW8AduNlKDVqSy0Oq0dD8H72wkUW42uATweDo8DFgh+oCBWzkLDPSiEnojZuX5287mguboYSgZT3sNhkmX47Vh2AxYJCtDqVBZandaWR7RGdYKWQsxrAB1fW258RFGsnIWoe5CyiBlwr589Uoztilg5C+eKPi1YJAhDq1NZaHVaezZXDy5D20mQqbQUYga+Wn96TIhqv9fEd8NVFjFrWLiqYFZptFaEXBMrZxFXfL5awpGXPDFodSoCrU6d4XPuoVBrWsLxjijs8wvBnZXzsqngHhQIx5tE1MJVA8GdirMQdf2qIN8sHpn2Oq/h6EuQB8/fxdCzEvMOWp06RURr1NqyIhwvEo5H6k9s8dyRZDDlnZjFLVwViKDXCu2qWDnz3HUv+rRhkSCEsTrlXghCfPQHvwP84Pu20yDzswBgsHpwuWI7EXIH0RYRriL4RYVi5SxcEzE/q+veCRWIf0PJYBWKlbPwXsTMIkGAB8/fdUGrUzF+84eL3AvBTcbWqIu2EyFqHNlOgFSHBbFyFq6JmDVjlyFWjO26WDkLr0XMLBJKYqxOY8tpNAZanToPrVEJaQ4h6mHC4ZqIWWP1oxTt9loPen/LpoiVs4htJ2ALFgklmHAy4rS3ALQ6bQy0RiXEcSyKlbNwTcTcq8sMdAV/y6aIlbPwVsTMIqEgLBBkodVp49hcPbjs2U6CiLNoOwFSGbHtBFKIJINVIGKOlGLnJVaM3TSxchZeipg5IitOjPoshTkNrU4byytaozaOh3WZHSV61ECsnIVrIuYntmegK/hbhpLBaiBWzsJLETNHZQWg1akstDptNG9pjWqdE+F4XeF4pEbUSKychXMiZlsz0Oa8seIpmipWzsI7ETOLhJzQ6lQWWp16wYCFglWuhOOJDtJI7QhRD7FyFq6JmG3OQPeg17ZzgWaLlbOIbSdQJSwSckCrU1lodeoNCwBiWqNaYyAcr0691kSQGoqVs3BNxPyq3V5rKca/g7k+zxRP0XSxchZeiZhZJMwJrU5lodWpdzyE/GCVzMdIIeZmu70WKMQldoltJ5CDSDKYsogZqL6w1jzfkcKmihHqJ1bOIvZlNZVFwhzQyQj/VTKY51an1wD+1HYSlnhIa1QrDJTivm2317z5smw6NRYrZ+GaiPlRVXsnVNC2E0gGq7FYOYsFuLHqURoWCTNggYDPzvbW/zmAfYlgtDpFcLqx9C8gLyZ1BVqjVoxpCdC63zYBjNrttYDFgrs4IFbOwjURs7qex7SM9RRP8dpcJ0ki4XhV8KzqFjIb3LedgAPEqL+QRov9s731yPx/CKCFEteCVqd4erqx1Df/30FSfPp4b71aPbg8P91Yim0n4hExgM+VYi8j0Wq9bbfXjgCcm3+uMABwpeDS4hIh6i1WzmIByb3dlQo4HB73TCudxvUY63kChdhjIuiKlSPJgI6IlbOIkHyXN5Z779+/t51DbTFWpy4tgUlydLa33pk8YFZVRij44fnRH/2ez05G+6cbS8HkAeP4M4C/q1SPTzeWBraT8AEzu/iV7Twc4AhAH0BfYba0llRwb+wjcdjSFNE+NpoCEUz7yxdS8VIQzXdMBXl/KqlFMKsq59D7DjxC8h2rKcZ/qrCZXG3wdkp3Fp5bnZ4gZWbmbG/9yhzP3bPpudXp4e0CAQBON5ZGaPgsxAz6tEatBjPg1RRlNoVHSFZcvmq310bt9lroQRtVrBj7GskqRQ96vf6A8HuoQMQcSwesYE8EF8XKgbK9LdDwnZhZJKTgudXpNYCuKQjucLa3PkLOpV3PrU5PMGVp2RQKT6tKpmYsICkUFm0n4gmR7QQc4yGSguG83V5r5N4QFYiVe8Ph8ZXRxQSK51lut9d6wjFD6BU2WvlqtowFksEqECtPaicCxfM0WsTMdqNbGKvTAfxsAbkG0DGFwFTMSsvMQuq3fvsH+MU/+oflM3OTawArpxtLV7N+0Yh5XfAn1+AEQGee60TK0W6vDeCWg02duEYy6I1sJyKBKXpG0BtYHg2Hx51b5xxA7/67BtCSbBMzA3mtz2WxfI2A9suycabw2szIi9Fur42gp0W4GA6PV26dL4ZuUfJJE3VNXEmYgE5GCOYpEADgbG89BvBm2u/Q6nT+ge/pxlIPQg5SDvIQnOWuitB2Ag6zAOBz04a0YjsZAULozjyHKccCxfO5thPzWHQtQSQUJw0XxcpByrEQui1vkWJsa7BIMLBAwNOzvfV+nhec7a2HyBjY0uoUgWklmhujW/DZGjWynUTTMTNdU4t7MpOHMLavthMpSgU7K79Jm1U1s+avFc/7xLGdmEvv3mvuQ83VQdd2Vj5ME4Wb9xAqnveRy58JWXg7gkshhrs2XGXZNysDRQhxa2BLq9MbVqd56cDfQuHZ6sFlYDsJD+hBV8jnAwtILF8j24kUJFaMfYEpg8AKhKSxZLAqRMxF9S4V7G/hmlj5GlOKOuNCdKR0bqCBImZvR3GTGKvTJ7bzsMTh2d56UPTFRuDcwcSH/nf+8HeB739cOjFH2S/j/2/ak7rQXRatM29XDy47tpNoMmZGrWs5jabwzPQ6O0MFYuV5Zp4DxfO7JmIuI3yNoOwOJBmsArFyb457L1Q8f+NEzN4XCbQ6Lf8hMGmNSqvTu1aneTndWDpHUnj5WijQGlUZ0wriq6uWNJuuFAoVzDwfzjPzXMHsfCipG6lgJ+bcu/dW7A4kRSQcb5KTeUwFzGefZstbo3Zi9rpIoNUpOllWp3k521sfffRHv/efvbU6/fkvf3X/L/9GbLMgo2cIpeI5Bq1RK8Asvfsqlpdm05HWoxB6YuXxngjzEkB3dj6SDFjDNqlIIYcxTRErZxFBee8ExdiV4m2RYKxOY8tp2EK0QACA1YPLAD/4/r+TiucU33yLb//sLz765eVfHxoBvAimbekzqXiOsQxgwEJBl+HwOAALBSme1Vm4WIFYOcoz82zaQnpaycA9EfNDM5CeiWmn0hxwuyZWThXKZ0ER8/x4WSTQyWh+q9N5MK0hkVQ8p/jmW9z7s7/A+2++BZIP7Vgy/OnGUgR/B3Hi15PchYWCKFGNWw1ixdgnRXz0TXuIppA0lgxWQZvUzE37TLEXKubgoli5l/dF5j1q/i0bIWL2rkhggZDf6nQaqweXK/D4en7806/xzc9/OXnoiRHCi2F0DppfpHXmyerBZWw7iaZjCgVfV60kkfS+F6MKsbKl187CRRFzPON3YlhyBypCBdqJoMSqR4h6CtJrg3dFAmh1GksFM60gfXhaIHzvJ1/j53/7s7QfbRpBvCRd+GuNuklrVH3MrO5j+CuYl+KhwsC0MBWIlffTfOnnpYK9O1wTMWe2SVVQ7OVqGZs3pnC8SUqtetRRkF43vCoSaHVa3Oo0gz58Lbj+9zX+71//n2m/8dYI40WgNSrerh5cdm0n0XTMYG8FusvwPhDWqNUgRH3Eyln0oLuzcSQZsAoR8+37p4Ji76JIy9g0lMXKIqse5j1rTsBFirHV8aZIoNWp7BKiaQHRnNGoLe//9mf41U//ap5fjY1AXgRaoyKmNao+w+Hx1XB43EWyquDr6lVZatFqUIFYWUTgWoGQ1DUR8zLuXo8e9Io9QL7NaBG6z4DkqkcoFCeNR/MK0uvIvffv39vOQR0zo/tj23lY4hrAirCTUQjgc6l4TvHzX+LbXwuV50Hj+nfh+f1sVlZIBRiXjgCeTgqU4BrAiqRLTF7a7bUB9P5uR8PhcUcyoHK+F8Ph8YpkwHZ7rQ/d7oQfDYfH56Zl5UvF8xyaiQExzN4hWhOzGn/LCICYjfktrH8WFKXxKwm0OlWwOvW1QEisTvMUCEAyozgQtkbtw9+NsBZAa9RKGQ6PYzMY/ARJ77hmm0WTWIDFvU5qLlbOIoDeSqlrImbg12OXeMrvlEWqZewDVYiVFWL24NC+HVXR6CLhwfN3K/DYeQe0OpXjptVpXjSsUWP4a1tJa1QLDIfHo+HwODQzeJ8gcUPah7/OW/MQ2DhpBf3rr/P40s9LBULSV46JmB+Z1RVN7Z9rYuVSQvksKmh521RoeVOnse1GE1anfgprE6vTWCqYsTodwdOC6+M//8ssJ6M87EuLx1cPLvvwV4y/b+xhSQ0xA9WW5TSm0UFiBqD9HfGJxoB6GmbGXEuLcAGgpdk60W6vnUOv/16jTeocunoBLTTadkLodRuot+0ot7ydDIfHLaXYKjS5SBjA3x5a0cGoae0YwNOC63s/+XqWk1EepIu3RXj8twHwmdlwjpBCmNm9HvS+L94Mh8ehUuw7mJnyrxRP8VhjJncS8zf5QvEUn0puGFZBvlqI/i3NxMA59CYTPzNWzWpU8PyovwdJGtluZKxOfS0QaHUqyWyr07xoWKN24K/j0efcQ4GUYTg8HpiZ5ddKp+goxc0iVox9qF0gAB+seDXbKUV3w61gJ2YNNP6WEfQKhKMqBtem9UrrswCYY1ftOtG4IuHB83chaHUqBq1O57I6zYu0NeoV/C4UIlqjkrIYv3SNXacrm2BRFiuLC1xnEEJRxAz59xLCnc9gF8XKoWLs20RwaN8OTRpVJJi9EPx03tFxMgrha8H181/i/U+/1oqu4Xg0giWRZA0YOx6t2E6EuI2ZqRSfEa5CsFiBWLmnIHDNpAIhqWsiZklcEyu/qVLXY+69QPEUzoiYG1MkmJnZyHIatqDVqSTFrE7zQmtUWRYA9GmNSgQIFWKuKMS8TQg98eyJjT7q4fA4hq57ViwZrIKdmCVwbWflC1jYmLCCFrJIMbYYjSgSaHVKq1Mxylmd5oXWqLI8RKKfIaQwZoZV+hlaEY53A7PZlurOyoqxbZ77kWnRkiQQjidNIBmsgp2VRXb1Lnpu6LWQPXRhJ2bniwQzE9uHvwXC07O99b5UMNOyMYCn1/Pjn36Nb37+yypP+cQI7cUwtqC+FgqPjI6GkDIMbCeQk0gx9psqxMpZmDYTTSGpTyJmF8XKfaXYMzETBj3FU9RexOx8kQCfnXcSq9NYKphp1ejD0wLhez/5WmIvhCJsGj2NJCESIbuPbBo9DSFFGQnHawnH+0C7vRZAV6zcU4qdhwh6bTy+iJhdEytfowarMqbNTuu7tPYiZqeLBFqd0upUDHmr07xoWaPWvT9WC1qjksIoiCQXheMBqESsbLPV4wMUMYvgmlhZI9+iBIqxay1idrZIoNUprU6lULQ6zYuGNWoX9ZvRqgpao5JC1L0FYIIedFs9YqXYuTFtJ5ptPLFksJqJmF0TK59I51sGM2nwRvEUkWLsUjhZJNDqlFanYuhaneZFyxq1KxXPMcbWqC3biRDnaAnHGwnHG4uVn0nHnSBQjF2UEHqTHk0WMQeSwaoQKyvGLkoPHoqYnSsSaHVKq1MxqrE6zYtGoTCA39aoMa1RSU66wvGuhOMBut+Dr2vU6vGBCtp4mihi3ndMrKyRb2kq2DuhliJmp4oEWp3S6lSMaq1O86Jljaq5XFpnHsI9txpil67tBKahLFYWb02RxOSmJSRtmojZRbFyqBS7NKblTWvfjlqKmJ0pEmh1SqtTSSxYneZFwxo1hL/WqA9pjUrmwQzApTclG0gFqkCsHCjGliJUjN0kEXNPQXgeCcebpBZC+RkEirFrJ2J2pkiAz847tDoVxaLVaV5ojSrL5urBZc92EqS+mMFhpBD6XDBWD3qf3Ro++uKYHDUnPGLJYJZEzOK7ZCuLlWsllM/CFH2a+3bEirFz40SRQKtTWp2KYd/qNC9a1qi+FgqvaI1K0jAz9H3ID8AvpPr7lcXKtfClz0EIipinEUoG81SsnIpy0bfcbq/1lGLnpvZFAq1OaXUqRY2sTvOiYY0awF9r1Ld0PCKTmCX+EXQmTwaCsSLBWLfRaE1Ro4K9E2KHRcyuiZVfK+xNok2gGDuUbHkrQ62LBM+tTi9Aq1M56mV1mhcta9SOVDwHoTUqQbu91mq312IAX0BehzBmIBFEWaws3ppSBaY9RVNI2hOOGUJ/csY1sfIFaijYnYVy0VcbEfO99+/f284hFTNzOoCfffNjq9ORVEDTYvFWKp5TfPMtvj35SV2djPJwAh0LXD/vC3M9zcqKs7Tba30o7ejbcFqo5vvl75edoTcz2ufQy/cTB2dyAXzQkXyleArRa2NaSV5JxUvhMwUtwgh6LcqfGtcg56jguXxsWyNUyyLBWJ2O4GeBAACPz/bWB1LBzIzpAD5eT2N1WnMnozwcnu2tdyUDGjGv5pdWnXG6UDBCQl9XW11gfzg8DsoGabfXIuhpEd4Mh8ehUuxKUB54Hw2Hxx3JgO322jl0Vq5OhsPjlmRA5Wt7OBwed5ViV4LyZ/DFcHi8ohR7LmrXbkSrUzwVLhBW4GuBACesTvOiYY3ag8fWqKjJsm5eKhASkvLEZQNUIFbuKcWukgh6QtJHptVLEul4Y0LJYGaVRjTmBLXeE2FezKqNVsubdRFz7YoE+Oy8A7yh1akcDlmd5kXcGvV0YymAv45Hm6sHl5HtJAoQwdNn2xGOhFoFIoEYWQQuiZWzqGA3XBd2YnZNrNyr467eBQk1Y9sUMdeqSPDc6nT/bG89FI7Zh68Fl3tWp3kRtUY1dOBvofDMJWtUZSEhkaFXNoCyWPnI1V7wNCoQkvaEY4aQEzFriZWfSMacwEmhfBZGs/JGKbxVEXNtigRanco+4LQ6ddLqNC+0RpXl7erBZcd2EnMS2U6ATKX0KgJ3Vi5ECL3Pr2em9UsE4Z2YNexrY+F4k4SKsW3Rg17L2xNbOzHXokig1SmtTsVw2+o0L5rWqL4WCv26W6Mq73pKZAgEYvSg60t/rhTbGuY99RRPEUkGM5tylV291dhZuQc9S+A3th17NKhi3w7F2JlYLxLMTGhkOQ1bXAPoKlha+llwffMtvv2zv2iC1WketAqFUCqeYywgKRQWbSeSBsXKTlB6AK4sVr4wg9NGYgbMWm2TGiLm0PLrb1CBWLmnFNs6pn2vUSJmq0WCsTodwF/xXVd4L4QWPC64vvfVX/1HzwqEMQ8hPMtwurEUA/hMMqZDLCPZbG3RdiIpRPD389IFjoQG4JFAjCwCxdh1IVSMrSFiLuou55pYOWyCUH4GAfRW4isXMVsrEmh1SqtTYYL/+fyf/Xv4a+WpYY0awd/rWTtrVIqVa88FgG7ZIMpiZY1BZe0w71FTSNoTjhki/8DSNbHykdkhu9EIa01uU7mI2eZKQh/+9tXS6lSWp6cbS30AONtbD6C33Fd3tKxRvb2exgCgLkS2EyCZXAPoCu2sHAnkk0YjfOlz0IM7IuYr5C88XBMrB4qxa4VZTWyEiNlKkUCrU1qdCrJvWmMm6cJfK08Na9Qu/L2em3WwRqVYudZcA+gYG8Sy9KDrS3+lFLt2VLF3gmSwnFqKI8fEyo0Uys8gUIwdK8a+QeVFAq1OaXUqyKGZ6b6BEYJ34a9Dj4Y1ahf+Xs+3qweXXVsnp1i51ogVCMpiZfFBpQsoC0ltipjn/b25UBYrX8DDVdCSWpNZVCZirrRIoNUprU4FOcGUSv1sb/0c/lp5ajgencPf6wkAsUVr1Aj+thLWmRMALaEVBEB3IBUqxq47gWJsGyLmN4L33JgIep8xjdjVuyAhHBcxV1YkmJnNt1Wdr2bQ6lSWawAdM8OdiXGOCivIp47QGlWWBVhwPKJYubbsI1lBOJcIpixW1hhUOoP5G71WCl+1iFncQlRZrHzog1A+i4Jak3lZQAVtR5UUCaZAGFRxrppCq1M55ioQxhiBuK9WnrRGlcVGoRBVeC4ymwsAnw6Hx2Kzo8pi5QuwVU1bSFqliFnDQjQWjjfmGh6JlbMwbX6aLW9dpdgAKigSzExmDH+Xy2l1KktgZrTn5mxvPYK/Vp60RpVFvPDKgmLlWnGNZDa6ZfrcJemBvvRVECjGjiWDZYiYxS1ElcXKXgnlZxAqxhZtebtNFSsJA/j7RUerU1k+WJ3mhdaoKtaoh5IxHeKJtjUqxcq1YVwcrAyHx+KDngrEyn2l2M5h2l60PrMemqJektvxROMri5VPfBTKZ2Ha/bRa3pahWISoFglmBtPXAoFWp7KkWZ3mpQt/rTw1rFED+Hs9ta1RI/g7GVAHDgE8HQ6PFzWKgwkipbhs9UgngJ6QtKcoYnZOrKwU12Ui6LW8vdISMasVCQ+ev+vBX8EdrU5lSbU6zQutUVWsUTvw93qqWKNSrFw5F0hWGV8DeDwcHt8bDo+72rvDKouVIw996WdSgZA0Eo4ZQkFXoixW9loon4W590LFU8QaQe9rBAWA7/zxH/6bex/Z3NDZHt/+6tv//r/+5e9fScWj1ancrMTZ3vr5g+fvOvBT1zF2PFqRctr61f84w/3vffdn3/mN7/p2LQEA93/j/j8FirXATeEcwGPhmOQmoxr0Sw+g9Hf22VFmFsPhcdRur42Uwl9JBhsOj6/a7bWWwr16Dr3PmJFSXOcZDo/77faaU5/t996/f68S2PTPD+Bve8xTgfaYsdWpz9axK/M6GeXB9Oj7el1PILBnhzElGMDfZ/wzI4onhBBCGofaVL8Z2AXwuxWhUyYArU7ntzrNC61RRZYmI/hbIOyzQCCEENJk1FYSxpiB7peqJ6kv44HuKO8LjdXpCP61xIz5tKiTUR6MuN7XVq594/qUmwfP30XQc2WpO0dne+sd20kQQgghmqiLBswA+an2eWrKAoB+3s2XaHVa3Oo0L7RGzW+Nal7ja4FwgkT8TgghhDSaSpTFpjdfyyO27iwj/y6tfXjcxiGh5chJF/5aeeayRjWib1+1HNdIdk+/sp0IIYQQok1l9kOnG0s9+L1LazTPL9LqtLzVaV5ojTqfNar5nb52MjWmc7a3fm47CUIIIaQKKvUoNQNAX2dsN1cPLqNpv0CrU3sbsJjBXwd+Fgpja9TFrF8wP+vD4xa4s731ke0kCCGEkKqwsZFBB/4WCs+ydmk1xz+vNJv6oOpkNC9mEBjYzMEimYXChNXpcrUp1YbXxg2LEEII8YbKiwRao+KtcXz6AK1O7RcIY8721vvwV2ifZY0awWONzNnees92EoQQQkjVqFugZkFr1MQalVan1Vid5oXWqIk1qudWpydne+st20kQQgghNrBWJADe7yZ8AuAJgEP4O0srsiu1Fg+ev+sj+Rv5yHg1xefns/Su1IQQQoirWC0SAGD14LIH4JXVJOzxMwB/z3YSlti34WSUh4lefF+LOF+5RlIgjGwnQgghhNjCepEAfLD99LW1w0cOTzeWuraTmAdTKJzD33YwH/mEBQIhhBDfseFudAfPrVF9w6rVaV5Mu0kH/grtfYNWp4QQQghqUiQYOmCh0HRq5WQ0L55bo/oErU4JIYQQQ22KBFqjNh4nC4Qxnluj+gCtTgkhhJAJaqFJmGT14LID4AvbeRBxaml1mhfPrVGbCq1OCSGEkFvUZiVhzOnG0gCcsW0aT5tQIACA2T/g0HYeRIwTJK2OhBBCCJmgdkUCABjv/De28yAi7Nd5L4SCBKB+pglcAwi4FwIhhBByl9q1G01Ca1TnccbqNC+0Rm0Ezludbu/srgBYQfpqyDmA85cvtgY1yWX08sXWqIpcJjF5tcy/24yQ5HUufM5OgZdd2bg+WRR8D/NS+r3O8Xc9r9P1nIftnd1FJO+nk/LjKyT36kDgPCtIntU8nNfkOZmGWI5Z16jM9Vd+pkrllsV96YDChEgeGG5m5R5OWZ3m5Wxv/erB83cdJJutsVBwD2etTs1AIjD/Zn42bu/sXgPoA4ilv0QK5HJhcomkBxy3zrOC5PujC2B5zrxik9eVQAqFdHXbO7vj/z1CMtCNLQ50NbWBRyjQ5lfX+60MBd4TkLS8xi9fbPULnjZAgU1szbmvkXzv9QH0Sz4v0vfYawA9oVgxgEe3D27v7P6oxL2krbe9Jx6wzisJALB6cLmI5MNy5gc9qQ3XAFZcdTLKw4Pn77oAfmw7D5KL1646GW3v7PaQDH6LFqZHAEKJgadALvsml6uyuYwxA64IxVegr83rSxUL2zu7kl+sFwB6L19sxYIxZyL8Hm5z9PLFVidHLotI7rUQNbrfyiLwDJ0geU+DAufNXSSkUOp5UbjHXr98sdUrG2R7Z7cF4MuMH++/fLEVFIyrOuB++WJLvEiopSZhEjPQ7ILWqK7gtNVpXmiN6hxOWp1u7+y2tnd2R0i+2MusXD0C8OX2zm5Qg1w2AZxv7+x2S8SYzKuDpK2pTIvqApL3NTIDhTqwDODt9s5unXKqDPOeB5C73zrlsyrH9s7uitAz9BDAF2bQb4Px8zJo2L0ZTvnZpilavaD2RQIAnG4sjZAUCqT+BObv5Q1mA65923mQmZxg+od/LZkYJEm2Xb7d3tmNapDLAoAflylaAMC8/gvItf4to34Dn4dIcuraTqQqlO63L8reb2Uw72kE2ef51fbObiwYLy/je3PRYg4imFbFWRMNoX4m9aDumoQPnG4sDVYPLp8CeGs7F5JJY6xO83K2tx4YMfMT27mQVC4AdFxzMpoYJE0b/J6Y3xkhmUkHEsFdC9N78heVcumbXK7MsRaS/vNpz8bb7Z1dFGmpMYPmWd8LhyanwcSxjsktK68FJAOfjpAu4OjW+dMY55R1jcdF1acl+tHn5fUcvxPg7v011ndM43xW4Dnvt/E1HUwc62D63xUocb+VwQxAB5j+nsY6ihHyPc+tctkBmP43X0RybbOKmwUkeXdK5jDPc5JF0ddNEszxOyGKaR80nykVaq9JuM3qwWUE4JntPMgd9k83lgLbSdjEFAkDUGhfN66RFAgj24nkwczKjZA9KDhC0qs+mBGng6RvePK+zNVXa3IZIPvePkTSG30+I0aI6b3Qn+QZkJtB1wjZg643SK7R1YwYPWTPHl4AaOXpuc7oPZ67X9oUPiFShJOGa5PT+bw5abC9szvA3Rxz6Q0y4i5i+r0vcb9Vfg1Ni1HWM1TmeT4B0Jn3Hs3SJMzT026elwjZRdjjeTUSZZ8Tacw9c467nyfXKceeahSZWs9UUZxZSRhzurEUGjEzrVHrw6HvBQJww/HoHHQ8qhNd1woEQ4jsQdJnL19sRfMEMV/YLdOOsIliwrsQ2YObub4szQCmt72z20f2bGqEfDORcUacawDdeQYrZpAYmC/ntBWJZSRFRJgjr1KYVYK+aYuJcPc9LiB5752qcqqYHrLvfan7rdJraAbmWc/Q3APjiee5h2Sgn6tAKIt5XrpTxM8BZGb0bdDF3fvkCMkKyee3jvdgaXa/SpzQJKQQgptZ1YVGW53mxbSzdEChfV14era3PrCdRF7MbF3WDOjTeQuESUxh8GneAmFiRjYrlzhnHiNkPyOP5u0XNzOqaTPt10gGTYOcecXINiF4Zv4mlWJy6iD7WnWqzKcKzHXO6hbQuN86eeIVYY5nqJc3pnnNp6iwQEg5/0XKjzrVZiJKL+VYbP7dvn+Wm/j83cbJIsE453SQfoOS6vDKyWhezKx1YDkNArwxonIXCTKOvymzxF2wjz1E+mz9YdFczMAtyPhx1vHbhBnHe0U1BOb9vMl5PlXMe+ll/DjruMuEGccL3/szrmHW+SQJIPwMAcnzbNnSNU455qRdvWnxu5379csXW7G5xv2Ul/V0s7KPk0UCQGvUGsACYQq0RrXO/tneemg7iRIEKceuYedLqZty7BolC2FTsByl/OjRrFl7MzOb1hN9UWSV5RY9pH+vdEvGLYx5T1nXarHabNTpphwrfe+ba5g2sfikgmsYZBwPlc+rzch2AoKEKceiif/vpfx85meV6zhbJAC0RrWMd1aneaE1qjWctDodY7500mbjKp81NIOntD5qqVzijOOdGa9rZRzvFczjA+Z9xSk/WrZsiRpnHO9UmIMqU+79WOh+62Uc7wjEnkbaM3RoW3hOEsxznda6GI//x/yt0gr1nkZOdcE54fJtaI1qBW+tTvNCa9TKcdLq9BYrGcf7FeYwppVxvC8Uv4/0z+6VGa/rZBwfFE/lBn2k98WvwN7saR/p16oFO/eGBq2M432h+H1UfA2n9K2rnK9iOhoxC2wOd17SaShMObafUsTFuFtMbG7v7NZqJ29JnF5JGHO6sRSDM7ZVsW+uN5mfABTaV8E1EiejK9uJlKSVcXxQYQ5jWhnHRxLBzRdr2rPRKRDuWmpmdorouSURvwjmWqW1y6xUm4kqrbSDeUXoWZhrmNZKtigRPyfnFs4pTTflWFmt6CMkpg15/gVFTzZl87T49gFTiKS9v7Do+euO8ysJY043lgJjjcoZWz1odVqACWvUERwVdTmCq1ant1lMO1hmpsrMZnZuHR7MMfjKyuW8aC4pXBV4TSfl2KhUFm5wjrufISvVp+E0I9ydDW4pni81dpnCJ+N5LjubnjeHGOnfZ4OqchAiTDl2MuXvE+Ou81y4vbMbNXE1oTFFgiEAN7PSglanJTCFQhezd9skxXDS6rRCOki3VB1UmwYhRIAO7j7PR6jAt3+OzdQi7RykMJqrIOVH0ZSXRbh77ReQrKrEpZOqGY0qEk43lq5WDy474GZW0tDJSICzvfWRKRS+sJ1Lw3DZ6jSNq7SD2zu7ixZmqlLPt72zuyK4mrBY4DUDVDsbXBdWUo6dV5yD67RSjo0Uz5cae3tnN/deHtrM0AK0kNx/0yZh3xS1H7ZEgPTdlftZL3j5Yutqe2d3H3dblHpgkVB/JgqFAVgoSMACQZCzvfXBg+fvKLSXw3Wr0zRGGcc7qF7sOMo43oLc4DRt0DEoEGdBqniZIjYdlY1dFDPrmdbecV5tJqqM0g5KDajNNUwbF1yVjV2AFQvnnEXWBo7zcAIZp5+5d58WIEw5No+TVoS7RcLy9s5ut+BeNLWlcUUCkFijrh5cBgB+bDuXBkCrU2HO9tbjB8/ftZC9qyiZD6etTqdwnnG8i/oUCV0I5GI2MErjfMZLRxnHO5CZzetmHD8XiF2UbsbxUYU5aHOecbwLmda4bsbxkUDsVF6+2Bps7+xm5RJrnbdijgB0XerJNzu7pxXdne2d3UHBsCGa4Vr1gUa4G6VhLDq5mVU5aHWqhJn9piNXca7hvtVpKmYmPM1Bo1v1xllT3Iekcgkzjg9mvC7r572CeXxgSp/yteVWiiDj+KDCHFQx1zft3g+E7rdexvGBQOxppD1DTxqwEdcFgKcvX2x1XCoQDEHG8YdIWhln/UvjkeW9VMRpbJEA0Bq1JLQ61ScErVGL0NgCYYI45dgC7Gzc0085VjoXs4qQ9mV7MqtlyAxIDlN+tLy9sxuWyQvJc5nWkhKXjFsY857SrtWRg4OzWfRTjkncbyHSZ44PK7iGccbxSPm82lTqqCSFaSfMGuiXJVSKa4VGFwlAYo2K9C8Tkg2tTivADHI7KO8r7RtBQ6xOpxFnHH9mlsmrJM44XjgXM9uWFTeaM0zW7/WKzuaZwiWrLzvrfKqY99LL+HHWcZeJMo4/m9KeNpUZ1zDrfJLESN+f4YlAUSvGyxdb97L+AXid8pJHdco/B4Fi7M0GrBB9oPFFgiEAZ2znhVanFWIKhS7Sv0DIXZ6e7a33bSehjZlJf5Px47dVFgoml7QBQqFczIBtgPTZ+pN5ZyaNkPUo5UcLAAZ5CwUzAM06d9ruq+qYnAZIv1ZHdXPHkWDGvR8L32+VXEOzUhFl/PhzFwbaRkycNo763KUWmymbp50g+TzJ+y+NQDJnmzRSuHwbWqPODZ2MLEBr1LnZb5jV6Sx6SArItBaJt2YAGc4avJov8G7JXCIkX3yFczE95SGy23mA/F+uARLR6e14CwC+3N7ZfQ1g6iZHZtDQQ/rAAUg+F8OceZXCtEP0kN0ScY0GDURS6CH93l9Acr91APTmvN+yVoYq/bu+fLHVM89JmpvX5+ZnvVlFi7lfO8LpzUuA9IIrhjsWxGHKsWsAhXQVZlO5258djdlc7d779+9t51AZqweXLdAaNYtxgTCynYivPHj+LgCtUbM4PNtb79pOompmzIKOOUHSxz3Cr60cF5EMJDrI9jXPZTU4Zy6HJo/BxLGW+ded8dqnRfqbzczyrOfm0OQ0mjjWMXllbQo15pO8guXtnd20L9YjzBbIjnOa9R31aR2sFo0LzO1C5ujli62OQOwWani/laHk89xC8p6ynue5r7vZD+FO8WTaima9NgTwecqPcluXlnhOMpmWgykcz3H3+u+/fLEVFDmfKVjTJviKfp4NoPRMFcGLlYQxtEadCq1OLUNr1Ey8bYF7+WJrZL6EBsgeWDxEBbvMz5nLE/Mvr9964QHbyxdbsbGYnFYojPPKwzWS1ZFRkbxSmOaKMi/jnPrl06k3db3fylCn57koL19sRRmmA6+2d3YHAu1bZZ+T3pSfBUi/7tNeMxVjcXuCu3+zHhpgceuLJuEDtEZNhVanNYHWqHfwwcloKmaQ2oGswH08W1k0FymN1zUEBmzm9Z9CTttzgaT9IBaKJ8EJ6peTKgr3/jWSVZhYKF5uFJ4hILk+oWC8WQRIf9biqm2acxKmHDsS0BtFKceWiwrt64R3RQJAa9Rb0Oq0foSg0B5ggfABM7BoIVvQOS/XSNoCWkVnyCcGOa9RblB+CKAlNWAzs+srKP/Z/gZJXqOScaQYe9HXKafKmLj3s8Tz87IPYKUOqzCCz9C1iVHpvWEG1WHKj5ZRU8etKZunRWVjm8+wtL9jWDa2bbwsEgBaoxpodVpDJqxRv7abiXV8sDqdm5cvtq5evtgKAfwIycAgz+zqIZKB5mLevuEpufSQDMrz5HKNZLD2o5cvtrrSjkEmrwDJNXqTI68LJO/jRy9fbIU1EByeIMn/8csXWys+rR6kMXG/5b33r5Fcxx+9fLEV1ODv+oESzxBgnmckRU/Pxvsy92TaGKqwVa0yQcqxC8GiMUo59si0lzmLV5qEFAJ42utsiG0nQNI521u/evD83b8C8Me2c7HEn5/trf8X20nUETOw7iHZD2AFvxZq3uYcyWZHA8VcrnLkMqpqtnNipjM0YtEWksHYbUYmr3PhFB4XfN2oTgPZOQiRiGonudI6Wc57v7L7rQw5nqErJO9pIHDaGDK7TAfIvv7zUPQ5KUIv5diVYPwI6df0PGecEBU+U7Pwyt2IEEIIIYQQMhtv240IIYQQQggh6bBIIIQQQgghhNyARQIhhBBCCCHkBiwSCCGEEEIIITdgkUAIIYQQQgi5AYsEQgghhBBCyA1YJBBCCCGEEEJuwCKBEEIIIYQQcgMWCYQQQgghhJAbsEgghBBCCCGE3IBFAiGEEEIIIeQGLBIIIYQQQgghN2CRQAghhBBCCLkBiwRCCCGEEELIDVgkEEIIIYQQQm7AIoEQQgghhBByAxYJhBBCCCGEkBuwSCCEEEIIIYTcgEUCIYQQQggh5AYsEgghhBBCCCE3+P+UIHmuBTGnRwAAAABJRU5ErkJggg==" alt="SAVA" style="width:120px;opacity:.9;margin-bottom:10px"/>
+  <div>Nguồn: Báo cáo KD và SP Tuần 10/8–16/8 do người dùng cung cấp. Visual system bám theo SAVA brand guideline: Space Grotesk + Roboto, Primary Blue / Azure / Cyan / Ice và neutral palette.</div>
+</div></footer>
+</body>
+</html>
